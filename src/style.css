@@ -176,12 +176,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-emoji,
-  .nav-emoji-badge {
-    animation: none;
-  }
-}
+/* Animasi menu sengaja dipertahankan di semua perangkat, termasuk HP. */
 
 .mn {
   flex: 1;
@@ -241,11 +236,21 @@ body {
   animation: heroCeria 1.8s ease-in-out infinite;
 }
 
-.hero-deco-ceria span:nth-child(2) { animation-delay: 0.15s; }
-.hero-deco-ceria span:nth-child(3) { animation-delay: 0.3s; }
-.hero-deco-ceria span:nth-child(4) { animation-delay: 0.45s; }
-.hero-deco-ceria span:nth-child(5) { animation-delay: 0.6s; }
-.hero-deco-ceria span:nth-child(6) { animation-delay: 0.75s; }
+.hero-deco-ceria span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.hero-deco-ceria span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.hero-deco-ceria span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.hero-deco-ceria span:nth-child(5) {
+  animation-delay: 0.6s;
+}
+.hero-deco-ceria span:nth-child(6) {
+  animation-delay: 0.75s;
+}
 
 @keyframes heroCeria {
   0%,
@@ -870,11 +875,149 @@ textarea:focus {
   cursor: pointer;
 }
 @keyframes floatGuru {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .nav-ico img[src="/icon-guru.png"],
 .qi img[src="/icon-guru.png"] {
   animation: floatGuru 2.4s ease-in-out infinite;
+}
+
+/* ===== HP: VERSI MINI DARI LAPTOP ===== */
+@media (max-width: 520px) {
+  /* menu atas: ikon + tulisan kecil */
+  .sd {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .ni {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .lgi,
+  .lgi-img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mn {
+    padding: 10px;
+    gap: 10px;
+  }
+  .top h2 {
+    font-size: 17px;
+  }
+  .mu {
+    font-size: 11px;
+  }
+  .ch {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  /* banner beranda */
+  .hero {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .hero h1 {
+    font-size: 16px;
+    padding-right: 70px;
+  }
+  .hero p {
+    font-size: 11px;
+    margin: 4px 0 10px;
+    padding-right: 70px;
+  }
+  .hero-deco {
+    font-size: 11px;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+    padding-right: 70px;
+  }
+  .hero-char {
+    width: 62px;
+    max-height: 72px;
+    top: 10px;
+    bottom: auto;
+    right: 8px;
+  }
+
+  /* 3 tombol berjajar seperti di laptop */
+  .qa {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+  }
+  .qb {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 10.5px;
+    border-radius: 12px;
+  }
+  .qb small {
+    display: none;
+  }
+  .qi {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .qi img {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* kartu angka tetap berjajar */
+  .g3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+  }
+  .g3[style*="repeat(4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .g3[style*="auto-fit"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .g3 > .cd {
+    padding: 8px !important;
+    overflow-wrap: anywhere;
+  }
+  .st {
+    font-size: 22px;
+    margin: 2px 0;
+  }
+
+  /* kartu, tombol, tabel */
+  .cd {
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .cd h2 {
+    font-size: 14px !important;
+  }
+  .cd p {
+    font-size: 12px;
+  }
+  .bt,
+  .bs,
+  .rc {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  th,
+  td {
+    font-size: 11px;
+    padding: 7px 6px;
+  }
 }
