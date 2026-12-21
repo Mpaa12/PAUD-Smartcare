@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.xlsx
+~$*
+supabase/.temp/
+
+backend-rust/target/
+backend-rust/.env
+backend-rust/.env.*
+!backend-rust/.env.example

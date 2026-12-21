@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Orang Tua - Laporan | PAUD SmartCare</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .navbar { background: #1a1a2e; color: white; padding: 0 20px; height: 46px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; flex-shrink: 0; }
+  .navbar-left { display: flex; align-items: center; gap: 24px; }
+  .navbar-brand { font-weight: 700; font-size: 14px; color: #4ade80; }
+  .navbar-left a { color: #ccc; text-decoration: none; font-size: 12px; }
+  .navbar-left a.active { color: white; }
+  .nav-badge { background: #3b82f6; color: white; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .nav-user { color: #ccc; font-size: 12px; }
+  .layout { display: flex; flex: 1; overflow: hidden; }
+  .sidebar { width: 200px; background: #22c55e; flex-shrink: 0; padding: 16px 0; }
+  .sidebar-logo { padding: 0 16px 16px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 8px; }
+  .sidebar-logo .logo-icon { width: 36px; height: 36px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 4px; }
+  .sidebar-logo span { color: white; font-weight: 700; font-size: 13px; }
+  .sidebar-menu { list-style: none; }
+  .sidebar-menu li a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 12.5px; }
+  .sidebar-menu li a.active { background: rgba(255,255,255,0.25); color: white; font-weight: 600; }
+  .sidebar-section { padding: 8px 16px 4px; color: rgba(255,255,255,0.55); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px; }
+  .content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+  .breadcrumb { font-size: 12px; color: #888; margin-bottom: 14px; }
+  .breadcrumb span { color: #22c55e; cursor: pointer; }
+
+  /* TAB */
+  .tab-row { display: flex; gap: 0; margin-bottom: 20px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); width: fit-content; }
+  .tab { padding: 10px 24px; font-size: 13px; cursor: pointer; color: #888; border-bottom: 3px solid transparent; font-weight: 500; }
+  .tab.active { color: #22c55e; border-bottom-color: #22c55e; font-weight: 700; background: #f0fdf4; }
+
+  /* FILTER */
+  .filter-row { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; }
+  .filter-row select, .filter-row input { padding: 7px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 12.5px; outline: none; background: white; }
+  .filter-row button { padding: 7px 16px; border-radius: 6px; border: none; background: #22c55e; color: white; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+
+  /* LAPORAN CARD LIST */
+  .laporan-list { display: flex; flex-direction: column; gap: 12px; }
+  .laporan-card { background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); padding: 0; overflow: hidden; }
+  .laporan-card-header { background: linear-gradient(135deg, #22c55e, #16a34a); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .laporan-card-header .title { color: white; font-weight: 700; font-size: 14px; }
+  .laporan-card-header .meta { color: rgba(255,255,255,0.8); font-size: 11.5px; margin-top: 2px; }
+  .laporan-card-header .badge-white { background: white; color: #16a34a; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .laporan-card-body { padding: 16px 18px; }
+  .aspek-row { display: flex; gap: 12px; margin-bottom: 14px; }
+  .aspek-chip { flex: 1; background: #f8f9fa; border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .aspek-chip .chip-label { font-size: 10.5px; color: #888; margin-bottom: 4px; }
+  .aspek-chip .chip-val { font-size: 13px; font-weight: 700; }
+  .chip-bsb { color: #16a34a; }
+  .chip-bsh { color: #2563eb; }
+  .chip-mb { color: #d97706; }
+  .chip-bb { color: #dc2626; }
+  .catatan-mini { background: #f0fdf4; border-left: 3px solid #22c55e; border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 12.5px; color: #444; line-height: 1.5; margin-bottom: 12px; }
+  .laporan-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+  .footer-meta { font-size: 11.5px; color: #aaa; }
+  .actions { display: flex; gap: 8px; }
+  .btn-sm { padding: 5px 14px; font-size: 11.5px; border-radius: 5px; border: none; cursor: pointer; font-weight: 600; }
+  .btn-green { background: #22c55e; color: white; }
+  .btn-purple { background: #8b5cf6; color: white; }
+  .btn-blue { background: #3b82f6; color: white; }
+
+  /* BULANAN */
+  .laporan-card-header.bulanan { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  .badge-white-blue { background: white; color: #1d4ed8; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .summary-item { background: #f8f9fa; border-radius: 8px; padding: 10px 14px; }
+  .summary-item .s-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .summary-item .s-val { font-size: 15px; font-weight: 800; color: #1a1a2e; }
+  .summary-item .s-sub { font-size: 11px; color: #888; margin-top: 2px; }
+  .bar-section { margin-bottom: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+  .bar-row .bar-label { width: 70px; color: #555; }
+  .bar-bg { flex: 1; height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-score { width: 30px; color: #555; font-weight: 700; text-align: right; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="navbar-brand">PAUD SmartCare</span>
+    <a href="#">Dashboard</a><a href="#">Anak Saya</a>
+    <a href="#" class="active">Laporan</a><a href="#">Notifikasi</a><a href="#">Akun Saya</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span class="nav-badge">ORANG TUA</span>
+    <span class="nav-user">Budi Saputra</span>
+  </div>
+</nav>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌱</div>
+      <span>PAUD SmartCare</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#"><span>🏠</span> Dashboard</a></li>
+      <div class="sidebar-section">Anak Saya</div>
+      <li><a href="#"><span>👶</span> Profil Anak</a></li>
+      <div class="sidebar-section">Laporan</div>
+      <li><a href="#" class="active"><span>📋</span> Laporan Harian</a></li>
+      <li><a href="#"><span>📊</span> Laporan Bulanan</a></li>
+      <li><a href="#"><span>📈</span> Grafik Perkembangan</a></li>
+      <div class="sidebar-section">Lainnya</div>
+      <li><a href="#"><span>🔔</span> Notifikasi</a></li>
+      <li><a href="#"><span>🚪</span> Keluar</a></li>
+    </ul>
+  </aside>
+  <main class="content">
+    <div class="breadcrumb"><span>Dashboard</span> › <span>Laporan</span> › Andi Saputra</div>
+
+    <div class="tab-row">
+      <div class="tab active">📋 Laporan Harian</div>
+      <div class="tab">📊 Laporan Bulanan</div>
+    </div>
+
+    <div class="filter-row">
+      <input type="month" value="2026-07">
+      <button>Terapkan</button>
+    </div>
+
+    <div class="laporan-list">
+      <!-- Laporan Harian 1 -->
+      <div class="laporan-card">
+        <div class="laporan-card-header">
+          <div>
+            <div class="title">Laporan Harian — Andi Saputra</div>
+            <div class="meta">📅 Rabu, 2 Juli 2026 &nbsp;·&nbsp; 👩‍🏫 Sari Dewi, S.Pd</div>
+          </div>
+          <span class="badge-white">Terkirim ✓</span>
+        </div>
+        <div class="laporan-card-body">
+          <div class="aspek-row">
+            <div class="aspek-chip">
+              <div class="chip-label">Motorik</div>
+              <div class="chip-val chip-bsh">BSH</div>
+            </div>
+            <div class="aspek-chip">
+              <div class="chip-label">Kognitif</div>
+              <div class="chip-val chip-bsb">BSB</div>
+            </div>
+            <div class="aspek-chip">
+              <div class="chip-label">Sosial</div>
+              <div class="chip-val chip-mb">MB</div>
+            </div>
+            <div class="aspek-chip">
+              <div class="chip-label">Emosional</div>
+              <div class="chip-val chip-bsb">BSB</div>
+            </div>
+          </div>
+          <div class="catatan-mini">
+            Andi hari ini sangat aktif dan antusias dalam kegiatan bermain bersama. Kemampuan kognitifnya berkembang sangat baik, terlihat dari kemampuannya menyusun balok dengan pola yang benar. Perlu terus distimulasi aspek sosialnya.
+          </div>
+          <div class="laporan-card-footer">
+            <span class="footer-meta">Dibuat: 2 Jul 2026, 14:30 WIB</span>
+            <div class="actions">
+              <button class="btn-sm btn-blue">👁 Lihat Detail</button>
+              <button class="btn-sm btn-purple">⬇ Unduh PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laporan Harian 2 -->
+      <div class="laporan-card">
+        <div class="laporan-card-header">
+          <div>
+            <div class="title">Laporan Harian — Andi Saputra</div>
+            <div class="meta">📅 Selasa, 1 Juli 2026 &nbsp;·&nbsp; 👩‍🏫 Sari Dewi, S.Pd</div>
+          </div>
+          <span class="badge-white">Terkirim ✓</span>
+        </div>
+        <div class="laporan-card-body">
+          <div class="aspek-row">
+            <div class="aspek-chip"><div class="chip-label">Motorik</div><div class="chip-val chip-bsh">BSH</div></div>
+            <div class="aspek-chip"><div class="chip-label">Kognitif</div><div class="chip-val chip-bsh">BSH</div></div>
+            <div class="aspek-chip"><div class="chip-label">Sosial</div><div class="chip-val chip-mb">MB</div></div>
+            <div class="aspek-chip"><div class="chip-label">Emosional</div><div class="chip-val chip-bsh">BSH</div></div>
+          </div>
+          <div class="catatan-mini">
+            Andi mengikuti seluruh kegiatan dengan baik. Kemampuan motorik dan kognitifnya berkembang sesuai harapan. Interaksi sosial masih perlu lebih banyak dorongan dari guru.
+          </div>
+          <div class="laporan-card-footer">
+            <span class="footer-meta">Dibuat: 1 Jul 2026, 15:00 WIB</span>
+            <div class="actions">
+              <button class="btn-sm btn-blue">👁 Lihat Detail</button>
+              <button class="btn-sm btn-purple">⬇ Unduh PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laporan Bulanan -->
+      <div class="laporan-card">
+        <div class="laporan-card-header bulanan">
+          <div>
+            <div class="title">Laporan Bulanan — Andi Saputra</div>
+            <div class="meta">📅 Juni 2026 &nbsp;·&nbsp; 👩‍🏫 Sari Dewi, S.Pd</div>
+          </div>
+          <span class="badge-white-blue">Terkirim ✓</span>
+        </div>
+        <div class="laporan-card-body">
+          <div class="summary-grid">
+            <div class="summary-item">
+              <div class="s-label">Total Hari Hadir</div>
+              <div class="s-val">20</div>
+              <div class="s-sub">dari 22 hari efektif</div>
+            </div>
+            <div class="summary-item">
+              <div class="s-label">Rata-rata Nilai</div>
+              <div class="s-val">3.25 / 4</div>
+              <div class="s-sub">Berkembang Sesuai Harapan</div>
+            </div>
+          </div>
+          <div class="bar-section">
+            <div class="bar-row">
+              <span class="bar-label">Motorik</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:75%;background:#22c55e;"></div></div>
+              <span class="bar-score">3.0</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Kognitif</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:88%;background:#3b82f6;"></div></div>
+              <span class="bar-score">3.5</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Sosial</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:63%;background:#f59e0b;"></div></div>
+              <span class="bar-score">2.5</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Emosional</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:88%;background:#8b5cf6;"></div></div>
+              <span class="bar-score">3.5</span>
+            </div>
+          </div>
+          <div class="catatan-mini">
+            Secara keseluruhan Andi menunjukkan perkembangan yang positif selama bulan Juni 2026. Aspek kognitif dan emosional berkembang sangat baik. Aspek sosial masih dalam tahap mulai berkembang dan memerlukan stimulasi lebih lanjut. Orang tua disarankan untuk mendorong interaksi sosial di rumah.
+          </div>
+          <div class="laporan-card-footer">
+            <span class="footer-meta">Dibuat: 1 Jul 2026, 09:00 WIB</span>
+            <div class="actions">
+              <button class="btn-sm btn-blue">👁 Lihat Detail</button>
+              <button class="btn-sm btn-purple">⬇ Unduh PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

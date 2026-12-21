@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Data Anak | PAUD SmartCare</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .navbar { background: #1a1a2e; color: white; padding: 0 20px; height: 46px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; flex-shrink: 0; }
+  .navbar-left { display: flex; align-items: center; gap: 24px; }
+  .navbar-brand { font-weight: 700; font-size: 14px; color: #4ade80; }
+  .navbar-left a { color: #ccc; text-decoration: none; font-size: 12px; }
+  .navbar-left a.active { color: white; }
+  .navbar-right { display: flex; align-items: center; gap: 16px; }
+  .nav-badge { background: #4ade80; color: #1a1a2e; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .nav-user { color: #ccc; font-size: 12px; }
+  .layout { display: flex; flex: 1; overflow: hidden; }
+  .sidebar { width: 200px; background: #22c55e; flex-shrink: 0; padding: 16px 0; display: flex; flex-direction: column; }
+  .sidebar-logo { padding: 0 16px 16px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 8px; }
+  .sidebar-logo .logo-icon { width: 36px; height: 36px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 4px; }
+  .sidebar-logo span { color: white; font-weight: 700; font-size: 13px; }
+  .sidebar-menu { list-style: none; }
+  .sidebar-menu li a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 12.5px; }
+  .sidebar-menu li a:hover { background: rgba(255,255,255,0.15); }
+  .sidebar-menu li a.active { background: rgba(255,255,255,0.25); color: white; font-weight: 600; }
+  .sidebar-section { padding: 8px 16px 4px; color: rgba(255,255,255,0.55); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px; }
+  .content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .page-title { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+  .page-sub { font-size: 12px; color: #888; margin-top: 2px; }
+  .btn { padding: 8px 18px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .btn-green { background: #22c55e; color: white; }
+  .btn-sm { padding: 4px 12px; font-size: 11.5px; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; }
+  .btn-blue { background: #3b82f6; color: white; }
+  .btn-red { background: #ef4444; color: white; }
+  .btn-teal { background: #0d9488; color: white; }
+  .stats-row { display: flex; gap: 14px; margin-bottom: 18px; }
+  .stat-card { background: white; border-radius: 10px; padding: 14px 18px; flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-left: 4px solid #22c55e; }
+  .stat-card .stat-num { font-size: 28px; font-weight: 800; color: #1a1a2e; }
+  .stat-card .stat-label { font-size: 11.5px; color: #888; margin-top: 2px; }
+  .stat-card.blue { border-left-color: #3b82f6; }
+  .stat-card.purple { border-left-color: #8b5cf6; }
+  .stat-card.orange { border-left-color: #f97316; }
+  .table-card { background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); overflow: hidden; }
+  .table-toolbar { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f0f0f0; }
+  .table-toolbar-title { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+  .search-box { display: flex; align-items: center; gap: 8px; }
+  .search-box input { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 12px; outline: none; width: 180px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: #f8f9fa; padding: 10px 14px; text-align: left; font-size: 11.5px; color: #555; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  tbody tr { border-top: 1px solid #f3f3f3; }
+  tbody tr:hover { background: #fafafa; }
+  tbody td { padding: 11px 14px; font-size: 13px; color: #333; }
+  .avatar-child { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; margin-right: 8px; vertical-align: middle; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-pink { background: #fce7f3; color: #be185d; }
+  .actions { display: flex; gap: 6px; }
+  .table-footer { padding: 12px 18px; border-top: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
+  .table-footer span { font-size: 12px; color: #888; }
+  .pagination { display: flex; gap: 4px; }
+  .pagination button { width: 28px; height: 28px; border: 1px solid #e0e0e0; background: white; border-radius: 4px; font-size: 12px; cursor: pointer; }
+  .pagination button.active { background: #22c55e; color: white; border-color: #22c55e; }
+  .colors { background: #3b82f6; }
+  .colorr { background: #ec4899; }
+  .colorp { background: #8b5cf6; }
+  .coloro { background: #f97316; }
+  .colorg { background: #22c55e; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="navbar-brand">PAUD SmartCare</span>
+    <a href="#">Dashboard</a><a href="#">S. Absensi</a><a href="#">S. Keuangan</a>
+    <a href="#">S. Penjualan</a><a href="#">Kontak</a>
+    <a href="#" class="active">S. Akademik</a><a href="#">Pengaturan</a>
+  </div>
+  <div class="navbar-right">
+    <span class="nav-badge">ADMIN</span>
+    <span class="nav-user">Admin | PAUD SmartCare</span>
+  </div>
+</nav>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌱</div>
+      <span>PAUD SmartCare</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#"><span>🏠</span> Dashboard</a></li>
+      <div class="sidebar-section">Manajemen</div>
+      <li><a href="#"><span>👩‍🏫</span> Data Guru</a></li>
+      <li><a href="#" class="active"><span>👶</span> Data Anak</a></li>
+      <li><a href="#"><span>👨‍👩‍👧</span> Data Orang Tua</a></li>
+      <div class="sidebar-section">Laporan</div>
+      <li><a href="#"><span>📋</span> Laporan</a></li>
+      <div class="sidebar-section">Sistem</div>
+      <li><a href="#"><span>⚙️</span> Pengaturan</a></li>
+      <li><a href="#"><span>💾</span> Backup & Restore</a></li>
+      <li><a href="#"><span>🚪</span> Keluar</a></li>
+    </ul>
+  </aside>
+  <main class="content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Data Anak</div>
+        <div class="page-sub">Kelola data seluruh anak terdaftar di PAUD SmartCare</div>
+      </div>
+      <button class="btn btn-green">+ Tambah Anak</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">24</div>
+        <div class="stat-label">Total Anak Terdaftar</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-num">13</div>
+        <div class="stat-label">Laki-laki</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-num">11</div>
+        <div class="stat-label">Perempuan</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-num">18</div>
+        <div class="stat-label">Sudah Ada Laporan</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <span class="table-toolbar-title">Daftar Anak</span>
+        <div class="search-box">
+          <input type="text" placeholder="🔍  Cari nama anak...">
+          <button class="btn btn-green" style="font-size:12px;padding:6px 14px;">Filter</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Anak</th>
+            <th>Jenis Kelamin</th>
+            <th>Tanggal Lahir</th>
+            <th>Usia</th>
+            <th>Nama Orang Tua</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="avatar-child colors">A</span>Andi Saputra</td>
+            <td><span class="badge badge-blue">Laki-laki</span></td>
+            <td>12 Mar 2021</td>
+            <td>4 thn 3 bln</td>
+            <td>Budi Saputra</td>
+            <td><div class="actions"><button class="btn-sm btn-teal">Profil</button><button class="btn-sm btn-blue">Edit</button><button class="btn-sm btn-red">Hapus</button></div></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="avatar-child colorr">S</span>Sinta Rahayu</td>
+            <td><span class="badge badge-pink">Perempuan</span></td>
+            <td>5 Jul 2020</td>
+            <td>5 thn 0 bln</td>
+            <td>Agus Rahayu</td>
+            <td><div class="actions"><button class="btn-sm btn-teal">Profil</button><button class="btn-sm btn-blue">Edit</button><button class="btn-sm btn-red">Hapus</button></div></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><span class="avatar-child colorp">R</span>Rafi Pratama</td>
+            <td><span class="badge badge-blue">Laki-laki</span></td>
+            <td>20 Nov 2021</td>
+            <td>3 thn 7 bln</td>
+            <td>Hendra Pratama</td>
+            <td><div class="actions"><button class="btn-sm btn-teal">Profil</button><button class="btn-sm btn-blue">Edit</button><button class="btn-sm btn-red">Hapus</button></div></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><span class="avatar-child coloro">N</span>Nadia Putri</td>
+            <td><span class="badge badge-pink">Perempuan</span></td>
+            <td>8 Jan 2021</td>
+            <td>4 thn 5 bln</td>
+            <td>Siti Nurdiana</td>
+            <td><div class="actions"><button class="btn-sm btn-teal">Profil</button><button class="btn-sm btn-blue">Edit</button><button class="btn-sm btn-red">Hapus</button></div></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="avatar-child colorg">F</span>Fajar Nugroho</td>
+            <td><span class="badge badge-blue">Laki-laki</span></td>
+            <td>3 Sep 2020</td>
+            <td>4 thn 9 bln</td>
+            <td>Wahyu Nugroho</td>
+            <td><div class="actions"><button class="btn-sm btn-teal">Profil</button><button class="btn-sm btn-blue">Edit</button><button class="btn-sm btn-red">Hapus</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <span>Menampilkan 5 dari 24 data</span>
+        <div class="pagination">
+          <button class="active">1</button><button>2</button><button>3</button><button>›</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

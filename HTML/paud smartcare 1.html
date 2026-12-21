@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAUD SmartCare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF5E6;--card:#FFFDF9;--tx:#432A1E;--mu:#6B4C3E;--pri:#9A6650;--pc:#FFFFFF;--pt:#7A4632;--soft:#FFE9EF;--acc:#F7B6C8;--at:#432A1E;--ln:#F1E3D6;--ib:#8F7B6E;--side:#F9E0CF;--ba:#FFD1DC;--bb:#FFD1DC;--er:#B3402E;--st:#432A1E;--ht:#432A1E;--hs:#6B4C3E;--ni:#FFFFFF;--qb:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+[hidden]{display:none!important}button:disabled{opacity:.45;cursor:not-allowed}
+.demo{background:#F2D6C4;padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.demo span{color:#5C3A2E;font-size:12px;font-weight:700;margin-right:4px}
+.demo button{background:#FFFFFF;color:#5C3A2E;border-radius:999px;padding:0 14px;font-size:12px;font-weight:700}
+.demo button.on{background:#F7B6C8;color:#5C3A2E}
+.sh{display:flex;min-height:calc(100vh - 62px)}
+.sd{width:240px;flex-shrink:0;background:var(--side);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;gap:10px;align-items:center;color:var(--st);font-weight:800;line-height:1.1;padding:0 6px 16px}
+.lgi,.qi{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#5C3A2E;display:flex;align-items:center;justify-content:center;flex-shrink:0}.qb:nth-child(2) .qi{background:#FFE2B8}.qb:nth-child(3) .qi{background:#E8D5C4}
+.ni{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;background:none;color:var(--st);font-weight:600;font-size:14px;text-align:left;white-space:nowrap}
+.ni.on{background:var(--ni);font-weight:800}
+.mn{flex:1;min-width:0;padding:26px 34px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tp{display:flex;gap:10px;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:14px;font-weight:700}
+.cd{background:var(--card);border:1px solid #EBD9C8;border-radius:22px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hero{position:relative;overflow:hidden;background:var(--ba);border-radius:24px;padding:24px;color:var(--ht)}.hero>*{position:relative;z-index:1}
+.hero h1{margin:0;font-size:26px}.hero p{margin:6px 0 16px;color:var(--hs);font-weight:600}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qb{display:flex;gap:12px;align-items:center;text-align:left;color:var(--ht);background:var(--qb);border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px}
+.qb small{display:block;color:var(--hs);font-weight:600;font-size:12px}
+.qi{border-radius:12px}
+h2{margin:0 0 4px;font-size:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bt{background:var(--acc);color:var(--at);border:2px solid #C95F7F;border-radius:12px;padding:0 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bs{background:var(--soft);color:var(--pt);border:1.5px solid #E3A8B9;border-radius:10px;padding:0 14px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.ch{background:var(--soft);color:var(--pt);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:inline-block}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bar{display:flex;gap:4px;flex:1}.bar i{flex:1;height:10px;border-radius:5px;background:var(--ln)}.bar i.on{background:var(--pri)}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}.row>span:first-child{width:72px;color:var(--mu);font-weight:700}
+.lv{display:block;margin-top:8px;font-size:13px;color:var(--pt)}
+.nt{font-size:15px;font-weight:600;line-height:1.45;margin:10px 0}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:14px}.fl small{display:block;color:var(--mu);font-weight:700;font-size:12px}.fl b{font-size:15px}
+.rp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rp>div{flex:1;min-width:160px}
+.st{font-size:34px;font-weight:800;color:var(--pt)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mu);font-size:13px;padding:10px 8px}td{padding:8px;border-top:1px solid var(--ln)}
+.sc{overflow-x:auto}.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tb input{flex:1;min-width:160px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+input,select,textarea{min-height:44px;border:1px solid var(--ib);border-radius:10px;padding:0 12px;font:inherit;background:var(--card);color:var(--tx)}textarea{padding:10px 12px}
+.ov{position:fixed;inset:0;background:rgba(92,58,46,.35);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.md{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.ra{display:flex;gap:10px;justify-content:flex-end}.er{color:var(--er);font-weight:700;margin:0;font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#7C5444;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:30}
+.lw{min-height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;padding:20px}
+.lc{display:flex;width:100%;max-width:860px;border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.ll{flex:1;background:var(--ba);color:var(--ht);padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.lr{flex:1;padding:36px;display:flex;flex-direction:column;gap:12px}
+.rc{background:var(--soft);color:var(--pt);border:1.5px solid #E3A8B9;border-radius:999px;padding:0 18px;font-weight:800;font-size:14px}.rc.on{background:var(--pri);color:var(--pc);border-color:var(--pri)}
+.gr{stroke:var(--ln);stroke-width:1;fill:none}.ax{fill:var(--mu);font-size:11px;font-weight:700;font-family:inherit}.vl{fill:var(--tx);font-size:11px;font-weight:800;font-family:inherit}
+.scene{display:block;width:calc(100% + 48px);height:120px;margin:-24px -24px 16px}.lc .ll{position:relative;padding-top:160px}.lc .ll .scene{position:absolute;top:0;left:0;width:100%;height:130px;margin:0}
+@keyframes drift{from{transform:translateX(-170px)}to{transform:translateX(870px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(-26px,60px) rotate(140deg);opacity:0}}
+.sun-r{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}.cl{animation:drift 55s linear infinite}.cl1{animation-delay:-14s}.cl2{animation-duration:80s;animation-delay:-40s}.bd{animation:drift 30s linear infinite}.bd2{animation-duration:42s;animation-delay:-16s}.wg{transform-box:fill-box;transform-origin:50% 100%;animation:flap .6s ease-in-out infinite}.tr{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}.pt{transform-box:fill-box;transform-origin:center;animation:fall 6s ease-in infinite}.pt2{animation-delay:-2s}.pt3{animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+.g3>.cd{border-top:6px solid #F28FAE}.g3>.cd:nth-child(2){border-top-color:#C99A78}.g3>.cd:nth-child(3){border-top-color:#F7B6C8}.g3>.cd:nth-child(4){border-top-color:#D9A58A}.g3>.cd:nth-child(5){border-top-color:#E58CA5}.g3>.cd:nth-child(6){border-top-color:#B88A6A}
+.bp{fill:var(--pri)}.bo{fill:var(--ib)}.ab{fill:var(--tx);font-size:12px;font-weight:800;font-family:inherit}.tk{fill:var(--ln)}.lnp{stroke:var(--pri);stroke-width:3;fill:none;stroke-linejoin:round}.dt{fill:var(--pri)}
+.rp1{fill:var(--pri);fill-opacity:.25;stroke:var(--pri);stroke-width:2.5}.rp0{fill:none;stroke:var(--ib);stroke-width:2;stroke-dasharray:5 4}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;margin-top:8px}.lgd i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}
+@media(max-width:820px){.sh{flex-direction:column}.sd{width:auto;flex-direction:row;overflow-x:auto;padding:10px}.lg{display:none}.mn{padding:18px}.g2,.g3,.qa,.fl{grid-template-columns:1fr}.lc{flex-direction:column}}
+/* ===== TEMA CERIA ===== */
+:root{--bg:#F2FAFF;--card:#FFFFFF;--tx:#26314D;--mu:#55627F;--pri:#2F9BF0;--pc:#FFFFFF;--pt:#1B67B0;--soft:#E7F4FF;--acc:#FFC93C;--at:#26314D;--ln:#E1EDF7;--ib:#9FB4CA;--side:#FFFFFF;--ba:linear-gradient(135deg,#3FB4FF 0%,#6C8DFF 100%);--ht:#FFFFFF;--hs:#EAF6FF;--ni:#E7F4FF;--qb:#FFFFFF;--er:#D63B3B;--st:#26314D}
+body{font-family:Nunito,Arial,sans-serif;font-size:16px;background:linear-gradient(180deg,#DDF2FF 0,#F7FCFF 260px,#FFFBEA 100%) fixed;color:var(--tx)}
+h1,h2,.lg,.st,.cal-h b{font-family:Fredoka,Nunito,sans-serif;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600}
+.sd{background:#fff;border-radius:0 32px 32px 0;box-shadow:6px 0 28px rgba(63,180,255,.18);padding:24px 14px}
+.lg{color:#1B67B0;font-size:19px;font-weight:600}
+.lgi{background:linear-gradient(135deg,#FFD93D,#FF9F43);color:#fff;box-shadow:0 4px 10px rgba(255,159,67,.4)}
+.ni{font-size:15px;font-weight:700;min-height:48px;border-radius:16px;transition:.15s}.ni:hover{background:#F0F8FF}
+.ni.on{background:linear-gradient(135deg,#3FB4FF,#6C8DFF);color:#fff;box-shadow:0 6px 14px rgba(63,180,255,.45)}
+.cd{border:2px solid #DCEBF8;border-radius:26px;box-shadow:0 8px 22px rgba(63,180,255,.14);background:#fff}
+.hero{border-radius:30px;box-shadow:0 12px 30px rgba(79,141,255,.35)}
+.hero h1{font-size:30px;font-weight:600;text-shadow:0 2px 0 rgba(0,0,0,.08)}.hero h1::after{content:" 🌈"}
+.hero p{font-size:16px;font-weight:700;color:#fff}
+.qb{color:var(--tx);border-radius:20px;box-shadow:0 5px 12px rgba(38,49,77,.12);font-size:15px;transition:.15s}.qb:hover{transform:translateY(-2px)}.qb small{color:var(--mu);font-size:13px}
+.qb:nth-child(1) .qi{background:#FFE08A}.qb:nth-child(2) .qi{background:#BDEBC5}.qb:nth-child(3) .qi{background:#CCD6FF}
+.bt{background:linear-gradient(135deg,#FF9F43,#FF6B6B);color:#fff;border:0;border-radius:999px;box-shadow:0 6px 14px rgba(255,107,107,.4);font-size:15px;padding:0 24px}
+.bs{background:#fff;color:#1B67B0;border:2px solid #7CCBFF;border-radius:999px}
+.ch{background:#E7F4FF;color:#1B67B0;font-weight:800}
+.rc{background:#fff;color:#1B67B0;border:2px solid #BFE1FF;font-weight:800}.rc.on{color:#fff;border-color:transparent}
+.rc[data-a$=":1"].on{background:#FF7A7A}.rc[data-a$=":2"].on{background:#FFB84D;color:#26314D}.rc[data-a$=":3"].on{background:#4CC38A}.rc[data-a$=":4"].on{background:#2F9BF0}
+.bar i{height:12px;border-radius:6px}
+.g3>.cd{border-top:8px solid #FF7A7A;background:#fff}
+.g3>.cd:nth-child(1){border-top-color:#FF7A7A;--pri:#FF6B6B;--pt:#C73E3E}.g3>.cd:nth-child(2){border-top-color:#FFB84D;--pri:#F59A23;--pt:#B06800}
+.g3>.cd:nth-child(3){border-top-color:#FFD93D;--pri:#E5B800;--pt:#8A6D00}.g3>.cd:nth-child(4){border-top-color:#4CC38A;--pri:#2FAE74;--pt:#1B7A50}
+.g3>.cd:nth-child(5){border-top-color:#3FB4FF;--pri:#2F9BF0;--pt:#1B67B0}.g3>.cd:nth-child(6){border-top-color:#9B8CFF;--pri:#7C6BEA;--pt:#5444B8}
+input,select,textarea{border:2px solid #BFD3E6;border-radius:14px;font-size:15px}input:focus,select:focus,textarea:focus{outline:3px solid #BFE1FF;border-color:#3FB4FF}
+th{color:#1B67B0}td{border-top:1px solid #E1EDF7}
+.lc{border-radius:32px;box-shadow:0 14px 40px rgba(63,180,255,.3)}.ll h1{font-size:30px}
+#toast{background:#26314D;border-radius:999px}
+.md{border-radius:26px}
+.cal{background:#F7FBFF;border:2px solid #DCEBF8;border-radius:22px;padding:14px;margin-top:12px;max-width:380px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-h button{min-height:38px;padding:0 14px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal-g span{font-size:12px;font-weight:800;color:#55627F}
+.cl-d{min-height:40px;border-radius:12px;background:#fff;border:2px solid #E1EDF7;color:var(--tx);font-weight:800}.cl-d:hover:not(:disabled){border-color:#3FB4FF}
+.cl-d.on{background:linear-gradient(135deg,#3FB4FF,#6C8DFF);color:#fff;border-color:transparent}.cl-d:disabled{background:#F1F4F8;color:#B4BDCB;border-color:transparent}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const P={home:'<path d="M4 11l8-7 8 7v9H4z"/>',chart:'<path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/>',kid:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.5-4 3.5-6 7-6s6.5 2 7 6M17 5a3.5 3.5 0 010 7M19 14c2 1 3 3 3 6"/>',db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',plus:'<path d="M12 5v14M5 12h14"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',leaf:'<path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const ASP=[["Nilai Agama dan Moral",["Mengenal agama","Berperilaku sesuai ajaran agama","Memahami aturan dan etika"]],["Fisik Motorik",["Gerak tubuh besar","Gerak jari dan tangan","Kesehatan dan keselamatan"]],["Kognitif",["Belajar dan memecahkan masalah","Berpikir logis","Mengenal angka dan huruf"]],["Bahasa",["Memahami cerita dan perintah","Mengungkapkan dengan kata","Mengenal huruf"]],["Sosial Emosional",["Menolong dan berbagi","Percaya diri","Taat aturan"]],["Seni",["Mengeksplorasi karya","Berimajinasi lewat gerak dan musik","Menghargai karya seni"]]];
+const LV=["Perlu dibantu","Mulai tumbuh","Sesuai harapan","Sangat baik"];
+const KIDS={"Aisyah Putri":{lahir:"12-03-2021 (5 tahun)",jk:"Perempuan",kel:"Kelompok A",guru:"Bu Rina",gol:"O",al:"Tidak ada",now:[3,3,2,3,4,3],prev:[2,3,2,2,3,3],hist:[[2,2,1,2,2,2],[2,2,2,2,2,2],[2,3,2,2,2,3],[2,3,2,2,3,3]],cat:"Aisyah semakin berani bercerita di depan teman dan mau berbagi mainan."},"Raka Pratama":{lahir:"05-08-2020 (6 tahun)",jk:"Laki-laki",kel:"Kelompok B",guru:"Pak Fajar",gol:"A",al:"Alergi kacang",now:[3,2,3,3,3,2],prev:[3,2,2,3,2,2],hist:[[2,2,2,2,2,1],[2,2,2,3,2,2],[3,2,2,3,2,2],[3,2,2,3,2,2]],cat:"Raka mulai lancar menulis namanya sendiri dan senang menyusun balok."}};
+const REP=[["Laporan Mingguan · 16–22 Nov 2026","20 Nov 2026",5],["Laporan Bulanan · November 2026 (sementara)","","nov"],["Laporan Mingguan · 9–15 Nov 2026","13 Nov 2026",4],["Laporan Mingguan · 2–8 Nov 2026","6 Nov 2026",3],["Laporan Bulanan · Oktober 2026","31 Okt 2026","okt"],["Laporan Mingguan · 26 Okt–1 Nov 2026","30 Okt 2026",2],["Laporan Mingguan · 19–25 Okt 2026","23 Okt 2026",1],["Laporan Mingguan · 12–18 Okt 2026","16 Okt 2026",0]];
+const COLS={guru:["Nama","Jenis Kelamin","No. Telepon","Username"],anak:["Nama","Tanggal Lahir","Kelompok","Orang Tua"],ortu:["Nama","No. Telepon","Email","Anak"]};
+const TT={guru:"Guru",anak:"Anak",ortu:"Orang Tua"};
+const S={role:null,page:'login',lr:'ortu',kid:"Aisyah Putri",rep:null,modal:null,acc:{},
+D:{guru:[["Rina Lestari","Perempuan","0812-0000-0001","bu.rina"],["Dewi Anggraini","Perempuan","0812-0000-0002","bu.dewi"],["Fajar Pratama","Laki-laki","0812-0000-0003","pak.fajar"]],
+anak:[["Aisyah Putri","12-03-2021","Kelompok A","Siti Rahma"],["Raka Pratama","05-08-2020","Kelompok B","Hendra Saputra"],["Naira Salsabila","21-01-2021","Kelompok A","Dewi Kartika"],["Kenzo Alvaro","08-06-2021","Kelompok A","Budi Santoso"],["Zahra Amelia","30-11-2020","Kelompok A","Rani Wulandari"]],
+ortu:[["Siti Rahma","0812-0000-0011","siti@contoh.id","Aisyah Putri"],["Hendra Saputra","0812-0000-0016","hendra@contoh.id","Raka Pratama"],["Dewi Kartika","0812-0000-0013","dewi@contoh.id","Naira Salsabila"],["Budi Santoso","0812-0000-0014","budi@contoh.id","Kenzo Alvaro"],["Rani Wulandari","0812-0000-0015","rani@contoh.id","Zahra Amelia"]]},
+bk:[["19 Nov 2026, 23.00","Otomatis"],["18 Nov 2026, 23.00","Otomatis"],["17 Nov 2026, 23.00","Otomatis"]]};
+S.G=[{n:"Aisyah Putri",kel:"Kelompok A",st:1,lv:[3,3,2,3,4,3],note:KIDS["Aisyah Putri"].cat,pv:[2,3,2,2,3,3],rp:'sent'},{n:"Naira Salsabila",kel:"Kelompok A",st:1,lv:[3,3,3,2,3,3],note:"Naira senang menggambar dan mulai berani bernyanyi bersama teman.",pv:[3,2,3,2,3,3],rp:'draft'},{n:"Kenzo Alvaro",kel:"Kelompok A",st:0,lv:[],note:'',pv:[2,2,3,2,3,2],rp:'none'},{n:"Zahra Amelia",kel:"Kelompok A",st:0,lv:[],note:'',pv:[3,3,2,3,2,3],rp:'none'}];S.dr=null;S.lj='Mingguan';S.pv=null;
+const bar=l=>`<div class="bar">${[1,2,3,4].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</div>`;
+const first=n=>n.split(' ')[0];
+const CLD='<g fill="#FFFFFF"><circle cx="30" cy="22" r="13"/><circle cx="50" cy="15" r="17"/><circle cx="72" cy="22" r="12"/><rect x="18" y="22" width="66" height="12" rx="6"/></g>',BRD='<g class="wg"><path d="M0 8Q7 -3 14 6Q21 -3 28 8" fill="none" stroke="#7A4632" stroke-width="2.5" stroke-linecap="round"/></g>';
+const SCENE='<svg class="scene" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrasi langit cerah dengan pelangi, matahari, awan, dan taman bunga"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CCBFF"/><stop offset="1" stop-color="#D8F1FF"/></linearGradient></defs><rect width="800" height="120" fill="url(#sk)"/><g fill="none" stroke-width="7" opacity=".9"><path d="M470 120a110 110 0 0 1 220 0" stroke="#FF7A7A"/><path d="M477 120a103 103 0 0 1 206 0" stroke="#FFB84D"/><path d="M484 120a96 96 0 0 1 192 0" stroke="#FFE066"/><path d="M491 120a89 89 0 0 1 178 0" stroke="#7AD99A"/><path d="M498 120a82 82 0 0 1 164 0" stroke="#5DB8FF"/></g><g class="sun-r"><g stroke="#FFC93C" stroke-width="5" stroke-linecap="round"><path d="M110 8v-4M110 62v4M83 35h-4M137 35h4M91 16l-3-3M129 54l3 3M129 16l3-3M91 54l-3 3"/></g></g><circle cx="110" cy="35" r="22" fill="#FFD93D"/><circle cx="103" cy="31" r="2.5" fill="#26314D"/><circle cx="117" cy="31" r="2.5" fill="#26314D"/><path d="M102 41q8 7 16 0" stroke="#26314D" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="cl" fill="#fff"><ellipse cx="60" cy="30" rx="30" ry="12"/><ellipse cx="82" cy="24" rx="20" ry="12"/><ellipse cx="42" cy="26" rx="16" ry="10"/></g><g class="cl cl2" fill="#fff" opacity=".9"><ellipse cx="60" cy="58" rx="26" ry="10"/><ellipse cx="78" cy="53" rx="16" ry="10"/></g><path d="M0 120V92q90-26 200 0t220 0 220-4 160 6v26z" fill="#8EE3A0"/><path d="M0 120v-14q120-22 260 0t250-2 290 4v12z" fill="#5CCB7B"/><g><circle cx="60" cy="104" r="5" fill="#FF7A9A"/><circle cx="130" cy="110" r="5" fill="#FFD93D"/><circle cx="260" cy="102" r="5" fill="#fff"/><circle cx="360" cy="110" r="5" fill="#FF9F43"/><circle cx="560" cy="104" r="5" fill="#FF7A9A"/><circle cx="720" cy="108" r="5" fill="#FFD93D"/></g></svg>';
+function shell(items,cur,title,body,extra=''){return `<div class="sh"><aside class="sd"><div class="lg"><span class="lgi">${ic('leaf')}</span><span>PAUD<br>SmartCare</span></div>${items.map(([k,l,i])=>`<button class="ni${k==cur?' on':''}" data-a="go:${k}">${ic(i)}${l}</button>`).join('')}</aside><main class="mn"><div class="top"><div class="mu">${title}</div>${extra}</div>${body}</main></div>`}
+const qb=(k,i,t,s)=>`<button class="qb" data-a="go:${k}"><span class="qi">${ic(i)}</span><span>${t}<small>${s}</small></span></button>`;
+function login(){const U={ortu:'siti.rahma',guru:'bu.rina',adm:'admin'}[S.lr];return `<div class="lw"><div class="lc"><div class="ll">${SCENE}<span class="lgi" style="width:64px;height:64px">${ic('leaf',34)}</span><h1 style="margin:0">PAUD SmartCare</h1><div>Sistem informasi laporan perkembangan anak</div></div><div class="lr"><h2>Selamat Datang</h2><div class="mu">Masuk sebagai</div><div style="display:flex;gap:8px;flex-wrap:wrap">${[['ortu','Orang Tua'],['guru','Guru'],['adm','Admin']].map(x=>`<button class="rc${S.lr==x[0]?' on':''}" data-a="lr:${x[0]}">${x[1]}</button>`).join('')}</div><label>Username<input value="${U}"></label><label>Password<input type="password" value="password"></label><button class="bt" data-a="login">Masuk</button><div class="mu">Lupa password? Hubungi admin sekolah.</div></div></div></div>`}
+const SH=["Agama|Moral","Fisik|Motorik","Kognitif","Bahasa","Sosial|Emosional","Seni"],WK=["12 Okt","19 Okt","26 Okt","2 Nov","9 Nov","16 Nov"];
+const LGD='<div class="lgd"><span><i style="background:var(--ib)"></i>Minggu lalu</span><span><i style="background:var(--pri)"></i>Minggu ini</span></div>';
+const lb=(s,x,y,a='middle')=>`<text class="ax" x="${x}" y="${y}" text-anchor="${a}">${s.split('|').map((t,i)=>`<tspan x="${x}" dy="${i?13:0}">${t}</tspan>`).join('')}</text>`;
+function cBar(k){let s='<svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Diagram batang perbandingan minggu lalu dan minggu ini di setiap aspek">';
+for(let v=0;v<=4;v++){const y=210-v*45;s+=`<line class="gr" x1="34" x2="510" y1="${y}" y2="${y}"/><text class="ax" x="26" y="${y+4}" text-anchor="end">${v}</text>`}
+ASP.forEach((a,i)=>{const g=40+i*79,h0=k.prev[i]*45,h1=k.now[i]*45;s+=`<rect class="bo" x="${g+8}" y="${210-h0}" width="26" height="${h0}" rx="4"/><rect class="bp" x="${g+38}" y="${210-h1}" width="26" height="${h1}" rx="4"/><text class="vl" x="${g+21}" y="${206-h0}" text-anchor="middle">${k.prev[i]}</text><text class="vl" x="${g+51}" y="${206-h1}" text-anchor="middle">${k.now[i]}</text>`+lb(SH[i],g+36,228)});
+return s+'</svg>'}
+function cLine(k){const a=S.la??-1,ws=[...k.hist,k.prev,k.now],v=ws.map(r=>a<0?+(r.reduce((x,y)=>x+y,0)/6).toFixed(1):r[a]),X=i=>50+i*88,Y=x=>205-(x-1)*58;
+let s='<svg viewBox="0 0 520 250" width="100%" style="max-width:640px;display:block;margin:0 auto" role="img" aria-label="Diagram garis perkembangan 6 minggu terakhir">';
+for(let l=1;l<=4;l++)s+=`<line class="gr" x1="40" x2="500" y1="${Y(l)}" y2="${Y(l)}"/><text class="ax" x="32" y="${Y(l)+4}" text-anchor="end">${l}</text>`;
+s+=`<polyline class="lnp" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/>`;
+v.forEach((x,i)=>{s+=`<circle class="dt" cx="${X(i)}" cy="${Y(x)}" r="5"/><text class="vl" x="${X(i)}" y="${Y(x)-11}" text-anchor="middle">${x}</text><text class="ax" x="${X(i)}" y="232" text-anchor="middle">${WK[i]}</text>`});
+return s+'</svg>'}
+function cRad(k){const cx=200,cy=150,R=100,pt=(i,l)=>{const t=-Math.PI/2+i*Math.PI/3,r=R*l/4;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]},f=a=>a.map(n=>n.toFixed(1)).join(','),poly=a=>a.map((l,i)=>f(pt(i,l))).join(' ');
+let s='<svg viewBox="0 0 400 310" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Diagram radar perkembangan minggu lalu dan minggu ini">';
+for(let l=1;l<=4;l++)s+=`<polygon class="gr" points="${poly(ASP.map(()=>l))}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,4);s+=`<line class="gr" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`});
+s+=`<polygon class="rp0" points="${poly(k.prev)}"/><polygon class="rp1" points="${poly(k.now)}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,k.now[i]);s+=`<circle class="dt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`;const q=pt(i,4.7);s+=lb(SH[i],q[0].toFixed(1),(q[1]+(i==0?-8:i==3?12:4)).toFixed(1),q[0]<cx-5?'end':q[0]>cx+5?'start':'middle')});
+return s+'</svg>'}
+const WL=["12–18 Okt 2026","19–25 Okt 2026","26 Okt–1 Nov 2026","2–8 Nov 2026","9–15 Nov 2026","16–22 Nov 2026"];
+const NT=["sedang belajar mengenal teman baru di kelas.","mulai rajin ikut kegiatan berdoa bersama.","senang bermain di luar kelas bersama teman.","mulai mau membereskan mainan sendiri.","makin semangat mengikuti kegiatan belajar."];
+const WS=k=>[...k.hist,k.prev,k.now],L=(k,w)=>w=='okt'?ASP.map((_,j)=>Math.round((WS(k)[0][j]+WS(k)[1][j]+WS(k)[2][j])/3)):WS(k)[w];
+const NOTE=(k,w)=>(k.N&&k.N[w])||(k.ok?'Tidak ada catatan tambahan dari guru.':'-');
+const GL=(g,w)=>{const k=KIDS[g.n];return k?k.F[w]:Array(6).fill(1)};
+function bBar(v){let s='<svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Diagram batang nilai tiap aspek pada minggu ini">';
+for(let t=0;t<=4;t++){const y=210-t*45;s+=`<line class="gr" x1="34" x2="510" y1="${y}" y2="${y}"/><text class="ax" x="26" y="${y+4}" text-anchor="end">${t}</text>`}
+ASP.forEach((a,i)=>{const g=40+i*79,h=v[i]*45;s+=`<rect class="bp" x="${g+22}" y="${210-h}" width="34" height="${h}" rx="5"/><text class="vl" x="${g+39}" y="${205-h}" text-anchor="middle">${v[i]}</text>`+lb(SH[i],g+39,228)});
+return s+'</svg>'}
+function bLine(v){const X=i=>70+i*76,Y=x=>205-(x-1)*58;let s='<svg viewBox="0 0 520 260" width="100%" style="max-width:640px;display:block;margin:0 auto" role="img" aria-label="Diagram garis nilai tiap aspek pada minggu ini">';
+for(let l=1;l<=4;l++)s+=`<line class="gr" x1="40" x2="500" y1="${Y(l)}" y2="${Y(l)}"/><text class="ax" x="32" y="${Y(l)+4}" text-anchor="end">${l}</text>`;
+s+=`<polyline class="lnp" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/>`;
+v.forEach((x,i)=>{s+=`<circle class="dt" cx="${X(i)}" cy="${Y(x)}" r="5"/><text class="vl" x="${X(i)}" y="${Y(x)-11}" text-anchor="middle">${x}</text>`+lb(SH[i],X(i),228)});
+return s+'</svg>'}
+function bRad(v){const cx=200,cy=150,R=100,pt=(i,l)=>{const t=-Math.PI/2+i*Math.PI/3,r=R*l/4;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]},f=a=>a.map(n=>n.toFixed(1)).join(','),poly=a=>a.map((l,i)=>f(pt(i,l))).join(' ');
+let s='<svg viewBox="0 0 400 310" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Diagram radar nilai tiap aspek pada minggu ini">';
+for(let l=1;l<=4;l++)s+=`<polygon class="gr" points="${poly(ASP.map(()=>l))}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,4);s+=`<line class="gr" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`});
+s+=`<polygon class="rp1" points="${poly(v)}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,v[i]);s+=`<circle class="dt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`;const q=pt(i,4.7);s+=lb(SH[i],q[0].toFixed(1),(q[1]+(i==0?-8:i==3?12:4)).toFixed(1),q[0]<cx-5?'end':q[0]>cx+5?'start':'middle')});
+return s+'</svg>'}
+function summ(v){const mx=Math.max(...v),mn=Math.min(...v),nm=m=>ASP.filter((_,i)=>v[i]==m).map(a=>a[0]).join(', ');
+return mx==mn?`Semua aspek berkembang merata pada tingkat ${LV[mx-1]}.`:`Paling berkembang: ${nm(mx)} (${LV[mx-1]}). ${mn<=2?'Perlu dukungan lebih':'Masih bisa ditingkatkan'}: ${nm(mn)} (${LV[mn-1]}).`}
+function hBar(v){let s='<svg viewBox="0 0 520 280" width="100%" style="max-width:640px;display:block;margin:0 auto" role="img" aria-label="Diagram batang tingkat perkembangan tiap aspek">';
+ASP.forEach((a,i)=>{const y=8+i*44;s+=`<text class="ab" x="0" y="${y+23}">${a[0]}</text><rect class="tk" x="160" y="${y+6}" width="240" height="24" rx="7"/><rect class="bp" x="160" y="${y+6}" width="${v[i]*60}" height="24" rx="7"/><text class="ab" x="408" y="${y+23}">${LV[v[i]-1]}</text>`});return s+'</svg>'}
+function rad2(v){const cx=200,cy=150,R=100,pt=(i,l)=>{const t=-Math.PI/2+i*Math.PI/3,r=R*l/4;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]},f=a=>a.map(n=>n.toFixed(1)).join(','),poly=a=>a.map((l,i)=>f(pt(i,l))).join(' ');
+let s='<svg viewBox="0 0 400 310" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Diagram radar keseimbangan perkembangan">';
+for(let l=1;l<=4;l++)s+=`<polygon class="gr" points="${poly(ASP.map(()=>l))}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,4);s+=`<line class="gr" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`});
+s+=`<polygon class="rp1" points="${poly(v)}"/>`;
+ASP.forEach((_,i)=>{const p=pt(i,v[i]),u=pt(i,Math.min(v[i]+.5,4.35)),q=pt(i,5);s+=`<circle class="dt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/><text class="vl" x="${u[0].toFixed(1)}" y="${(u[1]+4).toFixed(1)}" text-anchor="middle">${v[i]}</text>`+lb(SH[i],q[0].toFixed(1),(q[1]+(i==0?-8:i==3?12:4)).toFixed(1),q[0]<cx-5?'end':q[0]>cx+5?'start':'middle')});
+return s+'</svg>'}
+function trend(hs,sp,M){const a=S.la??-1,v=hs.map(r=>a<0?+(r.reduce((x,y)=>x+y,0)/6).toFixed(1):r[a]),X=i=>50+i*88,Y=x=>205-(x-1)*58,n=v.length;
+let s='<svg viewBox="0 0 520 '+(sp?262:250)+'" width="100%" role="img" aria-label="Diagram garis perkembangan dari minggu ke minggu">';
+for(let l=1;l<=4;l++)s+=`<line class="gr" x1="40" x2="500" y1="${Y(l)}" y2="${Y(l)}"/><text class="ax" x="32" y="${Y(l)+4}" text-anchor="end">${l}</text>`;
+if(n>1)s+=`<polyline class="lnp" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/>`;
+v.forEach((x,i)=>{const e=i==n-1;s+=`<circle class="dt" cx="${X(i)}" cy="${Y(x)}" r="${e?7:5}"/>`+(e?`<circle class="gr" style="stroke:var(--pri);stroke-width:2" cx="${X(i)}" cy="${Y(x)}" r="12"/>`:'')+`<text class="vl" x="${X(i)}" y="${Y(x)-(e?17:11)}" text-anchor="middle">${String(x).replace('.',',')}</text><text class="ax" x="${X(i)}" y="232" text-anchor="middle">${WK[i]}</text>`});
+if(sp){const x=(X(sp-1)+X(sp))/2;s+=`<line style="stroke:var(--ib);stroke-width:1.5;stroke-dasharray:4 4" x1="${x}" x2="${x}" y1="14" y2="240"/><text class="ax" x="${(X(0)+X(sp-1))/2}" y="256" text-anchor="middle">${M[0]}</text><text class="ax" x="${(X(sp)+X(n-1))/2}" y="256" text-anchor="middle">${M[1]}</text>`}
+return s+'</svg>'}
+function DIAG(v,hs){const a=S.la??-1;return `<div class="cd"><b>Ringkasan</b><p class="nt" style="margin:6px 0 0">${summ(v)}</p><div class="chs">${LV.map((l,i)=>`<span class="ch">${i+1} = ${l}</span>`).join('')}</div></div><div class="cd"><h2>Diagram Batang</h2><p class="mu">Tingkat perkembangan tiap aspek.</p>${hBar(v)}</div><div class="g2"><div class="cd"><h2>Gambaran Keseimbangan</h2><p class="mu">Diagram radar. Makin ke tepi, makin baik. Bentuk yang bulat dan seimbang berarti semua aspek berkembang merata. Angka di titik adalah tingkatnya (1–4).</p>${rad2(v)}</div><div class="cd"><h2>Diagram Garis</h2><p class="mu">${hs.length>1?'Perkembangan dari minggu ke minggu. Pilih aspek untuk melihat tren per aspek.':'Tren akan terlihat setelah ada penilaian di minggu berikutnya.'}</p><div class="chs">${[['Rata-rata',-1],...ASP.map((x,i)=>[x[0],i])].map(x=>`<button class="rc${a==x[1]?' on':''}" data-a="la:${x[1]}">${x[0]}</button>`).join('')}</div>${trend(hs)}${hs.length>1?'<p class="mu" style="margin:6px 0 0">Lingkaran besar menandai minggu laporan ini.</p>':''}</div></div>`}
+const avgM=a=>ASP.map((_,j)=>+(a.reduce((s,r)=>s+r[j],0)/a.length).toFixed(1)),dc=n=>n.toFixed(1).replace('.',',');
+function mBar(c,p){let s='<svg viewBox="0 0 520 330" width="100%" style="max-width:640px;display:block;margin:0 auto" role="img" aria-label="Diagram batang rata-rata perkembangan bulanan">';
+ASP.forEach((a,i)=>{const y=6+i*54;s+=`<text class="ab" x="0" y="${y+24}">${a[0]}</text>`;
+if(p)s+=`<rect class="bo" x="160" y="${y+6}" width="${p[i]*60}" height="13" rx="4"/><text class="vl" x="${166+p[i]*60}" y="${y+17}">${dc(p[i])}</text>`;
+s+=`<rect class="bp" x="160" y="${y+(p?23:12)}" width="${c[i]*60}" height="${p?13:22}" rx="4"/><text class="ab" x="${166+c[i]*60}" y="${y+(p?34:28)}">${dc(c[i])} · ${LV[Math.round(c[i])-1]}</text>`});
+return s+'</svg>'}
+function MDIAG(c,p,hs,sp,nm){const a=S.la??-1,up=[],dn=[],eq=[];if(p)ASP.forEach((x,i)=>{const d=c[i]-p[i];(d>.2?up:d<-.2?dn:eq).push(x[0])});
+const sm=p?[up.length?'Naik: '+up.join(', ')+'.':'',eq.length?'Tetap: '+eq.join(', ')+'.':'',dn.length?'Perlu perhatian (turun): '+dn.join(', ')+'.':''].filter(Boolean).join(' '):'Ini laporan bulanan pertama, jadi belum ada pembanding bulan lalu.';
+return `<div class="cd"><b>Ringkasan ${nm[1]}</b><p class="nt" style="margin:6px 0 0">${p?'Dibanding '+nm[0]+'. ':''}${sm}</p><div class="chs">${LV.map((l,i)=>`<span class="ch">${i+1} = ${l}</span>`).join('')}</div></div><div class="cd"><h2>Diagram Batang</h2><p class="mu">${p?'Perbandingan rata-rata tingkat perkembangan tiap aspek.':'Rata-rata tingkat perkembangan tiap aspek bulan ini.'}</p>${mBar(c,p)}${p?`<div class="lgd"><span><i style="background:var(--ib)"></i>${nm[0]}</span><span><i style="background:var(--pri)"></i>${nm[1]}</span></div>`:''}</div><div class="cd"><h2>Diagram Garis</h2><p class="mu">Perkembangan dari minggu ke minggu${p?', dari bulan lalu sampai bulan ini':''}. Pilih aspek untuk melihat tren per aspek.</p><div class="chs">${[['Rata-rata',-1],...ASP.map((x,i)=>[x[0],i])].map(x=>`<button class="rc${a==x[1]?' on':''}" data-a="la:${x[1]}">${x[0]}</button>`).join('')}</div>${trend(hs,sp,nm)}<p class="mu" style="margin:6px 0 0">Lingkaran besar menandai minggu terakhir pada laporan ini.</p></div>`}
+function MREP(k,m){const ws=WS(k),o=avgM(ws.slice(0,3));return m=='okt'?MDIAG(o,null,ws.slice(0,3),0,['','Oktober 2026']):MDIAG(avgM(ws.slice(3)),o,ws,3,['Oktober','November 2026'])}
+function MTBL(k){const ws=WS(k),o=avgM(ws.slice(0,3)),n=avgM(ws.slice(3)),av=a=>+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1),cell=x=>dc(x)+' · '+LV[Math.round(x)-1],ch=(a,b)=>{const d=b-a;return d>.2?'▲ Naik':d<-.2?'▼ Turun':'● Tetap'};
+return `<div class="cd sc"><h2>Perkembangan per Bulan</h2><p class="mu">Rata-rata tingkat perkembangan tiap aspek, dibandingkan antar bulan.</p><table><thead><tr><th>Aspek</th><th>Oktober 2026</th><th>November 2026 (sementara)</th><th>Perubahan</th></tr></thead><tbody>${ASP.map((a,i)=>`<tr><td><b>${a[0]}</b></td><td>${cell(o[i])}</td><td>${cell(n[i])}</td><td><b>${ch(o[i],n[i])}</b></td></tr>`).join('')}<tr><td><b>Rata-rata semua aspek</b></td><td>${cell(av(o))}</td><td>${cell(av(n))}</td><td><b>${ch(av(o),av(n))}</b></td></tr></tbody></table></div>`}
+function PROG(k,n){const w=S.wk??5,v=WS(k)[w],sel=`<div class="cd rp"><button class="bs" data-a="wk:-1"${w==0?' disabled':''}>‹ Sebelumnya</button><label style="flex:1;min-width:160px">Pilih minggu<select id="wk">${WL.map((x,i)=>`<option value="${i}"${i==w?' selected':''}>${x}${i==5?' (minggu ini)':''}</option>`).join('')}</select></label><button class="bs" data-a="wk:1"${w==5?' disabled':''}>Berikutnya ›</button></div>`;
+return sel+`<div class="cd"><h2>Perkembangan ${n} · ${WL[w]}</h2><span class="ch">${w==5?'Minggu ini':'Laporan minggu sebelumnya'}</span><p class="nt"><b>Catatan guru:</b> ${NOTE(k,w)}</p></div>${DIAG(v,WS(k).slice(0,w+1))}<h2 style="margin:4px 0 0">Detail per Aspek</h2><div class="g3">${ASP.map((a,i)=>`<div class="cd"><b>${a[0]}</b><div class="chs">${a[1].map(c=>`<span class="ch">${c}</span>`).join('')}</div>${bar(v[i])}<b class="lv">${LV[v[i]-1]}</b></div>`).join('')}</div>`}
+function ortu(){const k=KIDS[S.kid],p=S.page,n=first(S.kid);
+const items=[['home','Beranda','home'],['prog','Perkembangan','chart'],['lap','Laporan','doc'],['data','Anak Saya','kid'],['out','Keluar','out']];
+const T={home:'Beranda Orang Tua',prog:'Perkembangan Anak',lap:'Laporan',data:'Anak Saya'};
+const ex=`<div class="tp"><button class="bs" data-a="rep:0">${ic('bell',18)}1 laporan baru</button>${kidSel()}</div>`;
+let b='';
+if(p=='home')b=`<section class="hero">${SCENE}<h1>Selamat datang, Ayah/Bunda</h1><p>Lihat kabar dan perkembangan ${n} di sekolah.</p><div class="qa">${qb('prog','chart','Lihat Perkembangan','Nilai 6 aspek belajar')}${qb('lap','doc','Lihat Laporan','Harian dan bulanan')}${qb('data','kid','Anak Saya','Biodata dan data anak')}</div></section>
+<div class="g2"><div class="cd"><h2>Catatan Guru Minggu Ini</h2><div class="mu">Dari ${k.guru} · Minggu terbaru</div><p class="nt">${k.cat}</p></div><div class="cd"><h2>Laporan Terbaru</h2><div class="mu">Laporan mingguan · Minggu terbaru</div><p class="nt"><span class="ch">Baru</span> Guru sudah mengirim laporan minggu ini.</p><button class="bs" data-a="rep:0">Buka Laporan</button></div></div>
+<section><h2>Perkembangan ${n}</h2><p class="mu">Dinilai guru setiap minggu. Semakin penuh garisnya, semakin baik perkembangannya.</p><div class="g3">${ASP.map((a,i)=>`<div class="cd"><b>${a[0]}</b>${bar(k.now[i]).replace('class="bar"','class="bar" style="margin-top:12px"')}<b class="lv">${LV[k.now[i]-1]}</b></div>`).join('')}</div><p><button class="bt" data-a="go:prog">Lihat Detail</button></p></section>`;
+if(p=='prog')b=PROG(k,n);
+if(0)b=`<div class="cd"><b>Cara membaca skor</b><div class="chs">${LV.map((l,i)=>`<span class="ch">${i+1} = ${l}</span>`).join('')}</div><p class="mu" style="margin:0">Guru menilai setiap minggu. Penilaian terbaru: Minggu terbaru (16–22 Nov 2026).</p></div>
+<div class="g2"><div class="cd"><h2>Diagram Batang</h2><p class="mu">Bandingkan minggu lalu dan minggu ini di tiap aspek.</p>${cBar(k)}${LGD}</div><div class="cd"><h2>Diagram Radar</h2><p class="mu">Makin ke tepi, makin baik. Bentuk yang seimbang berarti semua aspek berkembang merata.</p>${cRad(k)}${LGD}</div></div>
+<div class="cd"><h2>Diagram Garis</h2><p class="mu">Tren 6 minggu terakhir. Pilih aspek untuk melihat tren per aspek.</p><div class="chs">${[['Rata-rata',-1],...ASP.map((a,i)=>[a[0],i])].map(x=>`<button class="rc${(S.la??-1)==x[1]?' on':''}" data-a="la:${x[1]}">${x[0]}</button>`).join('')}</div>${cLine(k)}</div>
+<h2 style="margin:4px 0 0">Detail per Aspek</h2><div class="g3">${ASP.map((a,i)=>{const l=k.now[i],q=k.prev[i];return `<div class="cd"><b>${a[0]}</b><div class="chs">${a[1].map(c=>`<span class="ch">${c}</span>`).join('')}</div><div class="row"><span>Minggu lalu</span>${bar(q)}</div><div class="row"><span>Minggu ini</span>${bar(l)}</div><b class="lv">${LV[l-1]} · ${l>q?'Naik dari minggu lalu':l==q?'Tetap seperti minggu lalu':'Turun, perlu perhatian'}</b></div>`}).join('')}</div>`;
+if(p=='lap')b=`<div class="cd"><b>Jenis laporan</b><div style="display:flex;gap:8px;margin-top:8px">${['Mingguan'].map(x=>`<button class="rc${(S.ot||'Mingguan')==x?' on':''}" data-a="ot:${x}">${x}</button>`).join('')}</div></div>`+(S.ot=='Bulanan'?MTBL(k):'')+REP.map((r,i)=>(S.ot=='Bulanan')!=isNaN(r[2])?'':`<div class="cd rp"><div><b>${r[0]}</b><div class="mu">${r[1]?'Dikirim '+r[1]:'Diperbarui tiap minggu, dikirim di akhir bulan'}</div></div>${i==0?'<span class="ch">Baru</span>':''}<button class="bs" data-a="rep:${i}">${S.rep===i?'Tutup':'Lihat'}</button></div>${S.rep===i?(isNaN(r[2])?MREP(k,r[2]):DIAG(L(k,r[2]),WS(k).slice(0,r[2]+1)))+`<div class="cd"><p class="nt" style="margin:0"><b>Catatan guru:</b> ${NOTE(k,r[2])}</p></div>`:''}`).join('');
+if(p=='data')b=`<div class="cd"><h2>${S.kid}</h2><div class="mu">Biodata yang tercatat di sekolah</div><div class="fl">${[["Tanggal Lahir / Usia",k.lahir],["Jenis Kelamin",k.jk],["Kelompok",k.kel],["Wali Kelas",k.guru],["Golongan Darah",k.gol],["Alergi",k.al]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div><p class="mu">Data hanya bisa diubah oleh admin sekolah. Jika ada yang salah, hubungi sekolah.</p></div>`;
+return shell(items,p,T[p],b,ex)}
+function guru(){const p=S.page,G=S.G,ok=G.filter(x=>x.st).length,dc=G.filter(x=>x.rp=='draft').length;
+const items=[['home','Beranda','home'],['anakg','Data Anak','kid'],['input','Input Perkembangan','chart'],['lapg','Laporan','doc'],['out','Keluar','out']];
+const T={home:'Beranda Guru',anakg:'Data Anak',input:'Input Perkembangan',lapg:'Buat dan Kirim Laporan'};
+const pvw=(x,i)=>`<div class="cd"><b>Pratinjau Laporan ${S.lj} · ${x.n}</b><p class="mu">Periksa dulu sebelum dikirim ke orang tua.</p></div>${DIAG(x.lv,x.hs||[0,1,2,3,4].map(w=>GL(x,w)).concat([x.lv]))}<div class="cd"><p class="nt"><b>Catatan guru:</b> ${x.note||'-'}</p>${x.rp=='draft'?`<button class="bt" data-a="snd:${i}">Kirim ke Orang Tua</button>`:'<span class="ch">Sudah terkirim</span>'}</div>`;
+let b='';
+if(p=='home'){const bl=G.map((x,i)=>[x,i]).filter(x=>!x[0].st);b=`<section class="hero">${SCENE}<h1>Selamat datang, ${ME.nama_lengkap}</h1><p>Nilai perkembangan anak seminggu sekali, lalu kirim laporannya ke orang tua.</p><div class="qa">${qb('input','chart','Input Perkembangan','Cukup sekali seminggu')}${qb('lapg','doc','Buat Laporan','Tinjau lalu kirim')}${qb('anakg','kid','Data Anak','Daftar anak yang diampu')}</div></section><div class="g3">${[['Total Anak',G.length],['Sudah Dinilai Minggu Ini',ok],['Belum Dinilai Minggu Ini',G.length-ok]].map(x=>`<div class="cd"><div class="mu">${x[0]}</div><div class="st">${x[1]}</div></div>`).join('')}</div><div class="g2"><div class="cd"><h2>Perlu Dinilai Minggu Ini</h2>${bl.length?bl.map(x=>`<div class="rp" style="margin-top:10px"><div><b>${x[0].n}</b><div class="mu">${x[0].kel}</div></div><button class="bt" data-a="nilai:${x[1]}">Nilai</button></div>`).join(''):'<p class="nt">Semua anak sudah dinilai.</p>'}</div><div class="cd"><h2>Laporan Menunggu</h2><p class="nt">${dc?dc+' laporan siap ditinjau dan dikirim.':'Belum ada laporan yang menunggu.'}</p><button class="bs" data-a="go:lapg">Buka Laporan</button></div></div>`}
+if(p=='anakg')b=`<div class="cd sc"><table><thead><tr><th>Nama</th><th>Kelompok</th><th>Penilaian Minggu Ini</th><th>Aksi</th></tr></thead><tbody>${G.map((x,i)=>`<tr><td>${x.n}</td><td>${x.kel}</td><td><span class="ch">${x.st?'Sudah dinilai':'Belum dinilai'}</span></td><td><button class="bs" data-a="nilai:${i}">${x.st?'Ubah Penilaian':'Nilai'}</button></td></tr>`).join('')}</tbody></table></div>`;
+if(p=='input'){const d=S.dr||(S.dr={i:0,lv:[...G[0].lv],note:G[0].note});if(d.lv.length<6)d.lv=Array(6).fill(0);b=`<div class="cd"><label>Pilih anak<select id="gk">${G.map((x,i)=>`<option value="${i}"${i==d.i?' selected':''}>${x.n}</option>`).join('')}</select></label>${calHTML()}</div>${ASP.map((a,j)=>`<div class="cd"><b>${a[0]}</b><div class="chs">${a[1].map(c=>`<span class="ch">${c}</span>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${LV.map((l,k)=>`<button class="rc${d.lv[j]==k+1?' on':''}" data-a="sk:${j}:${k+1}">${l}</button>`).join('')}</div></div>`).join('')}<div class="cd"><label>Catatan guru<textarea id="note" rows="3">${d.note}</textarea></label>${d.err?'<p class="er">Lengkapi semua aspek sebelum menyimpan.</p>':''}<p><button class="bt" data-a="svp">Simpan Penilaian</button></p></div>`}
+const gw=S.gw??5,JT=`<div class="cd"><b>Jenis laporan</b><div style="display:flex;gap:8px;margin-top:8px">${['Mingguan'].map(x=>`<button class="rc${S.lj==x?' on':''}" data-a="lj:${x}">${x}</button>`).join('')}</div></div>`,WSEL=p=='lapg'?`<div class="cd rp"><button class="bs" data-a="gw:-1"${gw==0?' disabled':''}>‹ Sebelumnya</button><label style="flex:1;min-width:160px">Pilih minggu<select id="gw">${WL.map((x,i)=>`<option value="${i}"${i==gw?' selected':''}>${x}${i==5?' (minggu ini)':''}</option>`).join('')}</select></label><button class="bs" data-a="gw:1"${gw==5?' disabled':''}>Berikutnya ›</button></div>`:'';
+const gm=S.gm??1,MS=`<div class="cd"><b>Pilih bulan</b><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${['Oktober 2026','November 2026 (berjalan)'].map((x,i)=>`<button class="rc${gm==i?' on':''}" data-a="gm:${i}">${x}</button>`).join('')}</div></div>`;
+const mpv=(x,i,m)=>{const ws=[0,1,2,3,4].map(w=>GL(x,w)).concat(x.st?[x.lv]:[]),o=avgM(ws.slice(0,3)),dr=m==1&&x.mp=='draft';return `<div class="cd"><b>Pratinjau Laporan Bulanan · ${x.n}</b><p class="mu" style="margin:4px 0 0">${dr?'Periksa dulu sebelum dikirim ke orang tua.':'Laporan bulan ini.'}</p></div>`+(m==0?MDIAG(o,null,ws.slice(0,3),0,['','Oktober 2026']):MDIAG(avgM(ws.slice(3)),o,ws,3,['Oktober','November 2026']))+(dr?`<div class="cd"><button class="bt" data-a="msnd:${i}">Kirim ke Orang Tua</button></div>`:'')};
+if(p=='lapg'&&S.lj=='Bulanan')b=JT+MS+G.map((x,i)=>{const mp=x.mp||'none',ok=gm==0||x.st,lab=gm==0?'Terkirim':!x.st?'Belum dinilai':mp=='sent'?'Terkirim':mp=='draft'?'Siap ditinjau':'Belum dibuat';return `<div class="cd rp"><div><b>${x.n}</b><div class="mu">${x.kel}</div></div><span class="ch">${lab}</span>${!ok?`<button class="bs" data-a="nilai:${i}">Nilai Dulu</button>`:gm==1&&mp=='none'?`<button class="bt" data-a="mmk:${i}">Buat Laporan</button>`:`<button class="bs" data-a="pv:${i}">${S.pv===i?'Tutup':gm==1&&mp=='draft'?'Tinjau':'Lihat'}</button>`}</div>${S.pv===i?mpv({...x,mp},i,gm):''}`}).join('');
+if(p=='lapg'&&S.lj!='Bulanan'&&gw<5)b=JT+WSEL+G.map((x,i)=>`<div class="cd rp"><div><b>${x.n}</b><div class="mu">${x.kel}</div></div><span class="ch">Terkirim</span><button class="bs" data-a="pv:${i}">${S.pv===i?'Tutup':'Lihat'}</button></div>${S.pv===i?pvw({...x,n:x.n+' · '+WL[gw],lv:GL(x,gw),hs:[0,1,2,3,4].slice(0,gw+1).map(w=>GL(x,w)),note:(KIDS[x.n]&&KIDS[x.n].N[gw])||'-',rp:'sent'},i):''}`).join('');
+if(p=='lapg'&&S.lj!='Bulanan'&&gw==5)b=JT+WSEL+G.map((x,i)=>{const lab={none:'Belum dibuat',draft:'Siap ditinjau',sent:'Terkirim'}[x.rp];return `<div class="cd rp"><div><b>${x.n}</b><div class="mu">${x.kel}</div></div><span class="ch">${lab}</span>${!x.st?`<button class="bs" data-a="nilai:${i}">Nilai Dulu</button>`:x.rp=='none'?`<button class="bt" data-a="mk:${i}">Buat Laporan</button>`:`<button class="bs" data-a="pv:${i}">${S.pv===i?'Tutup':x.rp=='sent'?'Lihat':'Tinjau'}</button>`}</div>${S.pv===i?pvw(x,i):''}`}).join('');
+return shell(items,p,T[p],b)}
+function tbl(e){const c=COLS[e];return `<div class="cd"><div class="tb"><input id="q" placeholder="Cari data ${TT[e].toLowerCase()}" aria-label="Cari"><button class="bt" data-a="add:${e}">${ic('plus',18)}Tambah ${TT[e]}</button></div><div class="sc"><table><thead><tr>${c.map(x=>`<th>${x}</th>`).join('')}<th>Aksi</th></tr></thead><tbody>${S.D[e].map((r,i)=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}<td style="white-space:nowrap"><button class="bs" data-a="edit:${e}:${i}">Ubah</button> <button class="bs" data-a="del:${e}:${i}">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`}
+function adm(){const p=S.page;
+const items=[['home','Beranda','home'],['guru','Data Guru','users'],['anak','Data Anak','kid'],['ortu','Data Orang Tua','users'],['akun','Akun Pengguna','key'],['bk','Backup Data','db'],['out','Keluar','out']];
+const T={home:'Beranda Admin',guru:'Data Guru',anak:'Data Anak',ortu:'Data Orang Tua',akun:'Akun Pengguna',bk:'Backup Data'};
+let b='';
+if(p=='home')b=`<section class="hero">${SCENE}<h1>Selamat datang, Admin</h1><p>Kelola data sekolah dan pastikan semuanya tersimpan aman.</p><div class="qa"><button class="qb" data-a="add:anak"><span class="qi">${ic('plus')}</span><span>Tambah Anak<small>Daftarkan anak baru</small></span></button><button class="qb" data-a="add:guru"><span class="qi">${ic('plus')}</span><span>Tambah Guru<small>Daftarkan guru baru</small></span></button><button class="qb" data-a="bk"><span class="qi">${ic('db')}</span><span>Cadangkan Data<small>Simpan salinan sekarang</small></span></button></div></section>
+<div class="g3">${[["Jumlah Guru",'guru'],["Jumlah Anak",'anak'],["Jumlah Orang Tua",'ortu']].map(x=>`<button class="cd" style="text-align:left" data-a="go:${x[1]}"><div class="mu">${x[0]}</div><div class="st">${S.D[x[1]].length}</div></button>`).join('')}</div>
+<div class="cd"><h2>Cadangan Data Terakhir</h2><p class="nt">Paket Free tidak punya cadangan otomatis. Unduh data berkala dari dashboard Supabase.</p><button class="bs" data-a="go:bk">Lihat Semua</button></div>`;
+if(['guru','anak','ortu'].includes(p))b=tbl(p);
+if(p=='akun'){const L=[...S.D.guru.map(x=>[x[0],'Guru',x[3]]),...S.D.ortu.map(x=>[x[0],'Orang Tua',x[2]])];b=`<div class="cd sc"><table><thead><tr><th>Nama</th><th>Peran</th><th>Username</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${L.map(x=>{const on=S.acc[x[2]]!==false;return `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td><span class="ch">${on?'Aktif':'Nonaktif'}</span></td><td style="white-space:nowrap"><button class="bs" data-a="tog:${x[2]}">${on?'Nonaktifkan':'Aktifkan'}</button> <button class="bs" data-a="rst">Reset Password</button></td></tr>`}).join('')}</tbody></table></div>`}
+if(p=='bk')b=`<div class="cd"><h2>Cadangan Data</h2><p class="mu">Cadangan dikelola lewat dashboard Supabase.</p><button class="bt" data-a="bk">${ic('db',18)}Cadangkan Sekarang</button></div><div class="cd sc"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Status</th></tr></thead><tbody>${S.bk.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><span class="ch">Berhasil</span></td></tr>`).join('')}</tbody></table></div>`;
+return shell(items,p,T[p],b)}
+function modal(){const m=S.modal;if(!m)return'';const c=COLS[m.e],v=m.vals||(m.i>=0?S.D[m.e][m.i]:[]);return `<div class="ov"><div class="md" role="dialog" aria-modal="true"><h2>${m.i>=0?'Ubah':'Tambah'} ${TT[m.e]}</h2>${c.map((x,k)=>`<label>${x}<input id="f${k}" value="${v[k]||''}"></label>`).join('')}${m.err?'<p class="er">Semua kolom wajib diisi.</p>':''}<div class="ra"><button class="bs" data-a="close">Batal</button><button class="bt" data-a="save">Simpan</button></div></div></div>`}
+function render(){$('#app').innerHTML=(S.page=='login'?login():S.role=='ortu'?ortu():S.role=='guru'?guru():adm())+modal();const d=S.page=='login'?'login':S.role;document.querySelectorAll('[data-d]').forEach(b=>b.classList.toggle('on',b.dataset.d==d))}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+const ACT={
+demo(v){S.modal=null;S.rep=null;if(v=='login'){S.role=null;S.page='login'}else{S.role=v;S.page='home'}},
+lr(v){S.lr=v},login(){S.role=S.lr;S.page='home'},
+go(v){if(v=='out'){S.role=null;S.page='login'}else S.page=v;S.rep=null},
+rep(v){S.page='lap';S.rep=S.rep===+v?null:+v;S.ot=isNaN(REP[+v][2])?'Bulanan':'Mingguan'},ot(v){S.ot=v;S.rep=v=='Bulanan'?1:null},
+add(v){S.page=v;S.modal={e:v,i:-1}},
+edit(v){const[e,i]=v.split(':');S.modal={e,i:+i}},
+del(v){const[e,i]=v.split(':');S.D[e].splice(+i,1);toast('Data dihapus')},
+close(){S.modal=null},
+save(){const m=S.modal,vals=COLS[m.e].map((_,k)=>$('#f'+k).value.trim());if(vals.some(x=>!x)){m.vals=vals;m.err=1;return}
+if(m.i>=0)S.D[m.e][m.i]=vals;else S.D[m.e].push(vals);S.modal=null;toast('Data tersimpan')},
+bk(){S.bk.unshift(["Baru saja","Manual"]);if(S.page!='bk'&&S.page!='home')S.page='bk';toast('Cadangan data berhasil dibuat')},
+tog(v){S.acc[v]=S.acc[v]===false;toast('Status akun diperbarui')},
+rst(){toast('Password direset dan dikirim ke pengguna')},
+nilai(v){const i=+v,x=S.G[i];S.page='input';S.dr={i,lv:x.st?[...x.lv]:Array(6).fill(0),note:x.note}},
+sk(v){const[j,k]=v.split(':');S.dr.lv[+j]=+k;S.dr.err=0},
+svp(){const d=S.dr;if(d.lv.some(x=>!x)){d.err=1;return}Object.assign(S.G[d.i],{st:1,lv:[...d.lv],note:d.note});toast('Penilaian tersimpan')},
+lj(v){S.lj=v;S.pv=null},gm(v){S.gm=+v;S.pv=null},mmk(v){S.G[+v].mp='draft';S.pv=+v;toast('Laporan bulanan dibuat, silakan ditinjau dulu')},msnd(v){S.G[+v].mp='sent';toast('Laporan bulanan terkirim, orang tua mendapat notifikasi')},la(v){S.la=+v},wk(v){S.wk=Math.min(5,Math.max(0,(S.wk??5)+ +v))},gw(v){S.gw=Math.min(5,Math.max(0,(S.gw??5)+ +v));S.pv=null},lapwk(v){S.wk=v=='okt'?2:+v;S.page='prog'},mk(v){S.G[+v].rp='draft';S.pv=+v;toast('Laporan dibuat, silakan ditinjau dulu')},
+pv(v){S.pv=S.pv===+v?null:+v},snd(v){S.G[+v].rp='sent';toast('Laporan terkirim, orang tua mendapat notifikasi')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=b.dataset.a,i=s.indexOf(':'),a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);ACT[a](v);render();if(['go','demo','login','lapwk','nilai'].includes(a))scrollTo(0,0)});
+document.addEventListener('input',e=>{if(e.target.id=='note'&&S.dr)S.dr.note=e.target.value;if(e.target.id=='q'){const q=e.target.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))}});
+document.addEventListener('change',e=>{if(e.target.id=='kid'){S.kid=e.target.value;render()}if(e.target.id=='gk'){ACT.nilai(e.target.value);render()}if(e.target.id=='wk'){S.wk=+e.target.value;render()}if(e.target.id=='gw'){S.gw=+e.target.value;S.pv=null;render()}});
+/* ===== SAMBUNGAN KE SUPABASE (data nyata menggantikan data contoh) ===== */
+const SB=supabase.createClient('https://rondoryiwmlibjqcdoql.supabase.co','sb_publishable_zBOKQqVahcCrQXUHtV0akA_cdDdW_uU');
+const pad=n=>String(n).padStart(2,'0'),fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const mon=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const lbl=(a,b)=>a.getMonth()==b.getMonth()?`${a.getDate()}–${b.getDate()} ${MN[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MN[a.getMonth()]}–${b.getDate()} ${MN[b.getMonth()]} ${b.getFullYear()}`;
+const tgl=s=>{const d=new Date(s);return `${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`};
+const toTitle=s=>String(s||'').toLowerCase().replace(/(^|\s)(\S)/g,(m,x,y)=>x+y.toUpperCase());
+let ME=null,KEL=[],MON=[];
+function weeks(){const m=mon(new Date());MON=[0,1,2,3,4,5].map(i=>{const d=new Date(m);d.setDate(m.getDate()-(5-i)*7);return d});
+ WL.length=0;WK.length=0;MON.forEach(d=>{const e=new Date(d);e.setDate(d.getDate()+4);WL.push(lbl(d,e));WK.push(d.getDate()+' '+MN[d.getMonth()])})}
+function fillW(m){const ks=Object.keys(m).map(Number);if(!ks.length)return null;
+ return [0,1,2,3,4,5].map(w=>m[w]||m[ks.reduce((a,c)=>Math.abs(c-w)<Math.abs(a-w)?c:a)])}
+async function loadKids(){
+ const f0=fmt(MON[0]);
+ const [an,pn,lp]=await Promise.all([
+  SB.from('anak').select('id,nama_lengkap,nisn,tanggal_lahir,jenis_kelamin,golongan_darah,alergi,nama_wali,kelompok(nama)').eq('aktif',true).order('nama_lengkap'),
+  SB.from('penilaian').select('anak_id,minggu_mulai,catatan_guru,penilaian_aspek(aspek_id,nilai)').gte('minggu_mulai',f0),
+  SB.from('laporan').select('anak_id,periode_mulai,status,dikirim_pada').eq('jenis','mingguan').gte('periode_mulai',f0)]);
+ if(an.error)throw an.error;
+ Object.keys(KIDS).forEach(k=>delete KIDS[k]);S.G=[];S.A=an.data||[];
+ S.A.forEach(a=>{
+  const W={},N={},L2={};
+  (pn.data||[]).filter(p=>p.anak_id==a.id).forEach(p=>{const w=MON.findIndex(d=>fmt(d)==p.minggu_mulai);if(w<0)return;
+   const v=Array(6).fill(0);p.penilaian_aspek.forEach(x=>v[x.aspek_id-1]=x.nilai);if(v.every(Boolean)){W[w]=v;N[w]=p.catatan_guru||''}});
+  (lp.data||[]).filter(l=>l.anak_id==a.id).forEach(l=>{const w=MON.findIndex(d=>fmt(d)==l.periode_mulai);if(w>=0)L2[w]=l});
+  const f=fillW(W),one=Array(6).fill(1),fx=f||[one,one,one,one,one,one];
+  const lw=f?Math.max(...Object.keys(W).map(Number)):-1;
+  const nm=toTitle(a.nama_lengkap),k=KIDS[nm]={id:a.id,lahir:a.tanggal_lahir||'-',jk:a.jenis_kelamin=='L'?'Laki-laki':a.jenis_kelamin=='P'?'Perempuan':'-',
+   kel:a.kelompok?.nama||'-',guru:'Guru kelas',gol:a.golongan_darah||'-',al:a.alergi||'Tidak ada',W,N,L2,ok:!!f,F:fx,
+   now:fx[5],prev:fx[4],hist:fx.slice(0,4),cat:lw>=0?(N[lw]||'-'):'-'};
+  S.G.push({id:a.id,n:nm,kel:k.kel,st:W[5]?1:0,lv:W[5]||[],note:N[5]||'',pv:fx[4],
+   rp:L2[5]?(L2[5].status=='terkirim'?'sent':'draft'):'none'});
+ });
+ applyWeek();
+}
+async function loadAdmin(){
+ const [pr,oa,kl]=await Promise.all([SB.from('profiles').select('id,peran,nama_lengkap,username,no_telepon,aktif').order('nama_lengkap'),
+  SB.from('ortu_anak').select('profile_id,anak(nama_lengkap)'),SB.from('kelompok').select('id,nama')]);
+ KEL=kl.data||[];S.D.guru=[];S.D.ortu=[];S.acc={};S.ak={};S.bk=[];
+ (pr.data||[]).forEach(p=>{
+  if(p.peran=='guru'){const u=p.username||p.nama_lengkap;S.D.guru.push([p.nama_lengkap,'-',p.no_telepon||'-',u]);S.acc[u]=p.aktif;S.ak[u]=p.id}
+  if(p.peran=='ortu'){const u=p.username||p.nama_lengkap,ch=(oa.data||[]).filter(x=>x.profile_id==p.id).map(x=>toTitle(x.anak?.nama_lengkap)).join(', ');
+   S.D.ortu.push([p.nama_lengkap,p.no_telepon||'-',u,ch||'-']);S.acc[u]=p.aktif;S.ak[u]=p.id}});
+ S.AI=S.A.map(a=>a.id);
+ S.D.anak=S.A.map(a=>[toTitle(a.nama_lengkap),a.nisn||'',a.tanggal_lahir||'',a.kelompok?.nama||'',a.nama_wali||'']);
+}
+async function loadAll(){await loadKids();if(ME.peran=='admin')await loadAdmin()}
+function buildRep(){REP.length=0;const k=KIDS[S.kid];if(!k)return;
+ for(let w=5;w>=0;w--)if(k.W[w]&&k.L2[w]&&k.L2[w].status=='terkirim')REP.push(['Laporan Mingguan · '+WL[w],k.L2[w].dikirim_pada?tgl(k.L2[w].dikirim_pada):'',w])}
+const CHS='display:inline-flex;align-items:center;min-height:44px;font-size:14px;padding:0 16px;border:0;font-family:inherit;color:inherit';
+const kidSel=()=>{const ks=Object.keys(KIDS);return ks.length>1?`<select id="kid" class="ch" style="${CHS};cursor:pointer">${ks.map(n=>`<option${n==S.kid?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="ch" style="${CHS}">${ks[0]||''}</span>`};
+const MSGSH=(t,m)=>shell([['home','Beranda','home'],['out','Keluar','out']],'home',t,`<div class="cd"><p class="nt">${m}</p></div>`,`<div class="tp">${kidSel()}</div>`);
+
+/* login nyata */
+login=function(){return `<div class="lw"><div class="lc"><div class="ll">${SCENE}<span class="lgi" style="width:64px;height:64px">${ic('leaf',34)}</span><h1 style="margin:0">PAUD SmartCare</h1><div>Sistem informasi laporan perkembangan anak</div></div><div class="lr"><h2>Selamat Datang</h2><label>Username<input id="lu" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label><p class="er">${S.err||''}</p><button class="bt" id="lg">Masuk</button><div class="mu">Lupa password? Hubungi admin sekolah.</div></div></div></div>`};
+async function doLogin(){const u=$('#lu').value.trim().toLowerCase(),email=u.includes('@')?u:`ortu${u}@paud.test`;
+ const {error}=await SB.auth.signInWithPassword({email,password:$('#lp').value});
+ if(error){S.err='Username atau password salah.';return render()}await start()}
+document.addEventListener('click',e=>{if(e.target.id=='lg')doLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id=='lp'||e.target.id=='lu'))doLogin()});
+async function start(){
+ const {data:{session}}=await SB.auth.getSession();
+ if(!session){S.role=null;S.page='login';return render()}
+ const {data:p,error}=await SB.from('profiles').select('peran,nama_lengkap,aktif').eq('id',session.user.id).single();
+ const gagal=async m=>{await SB.auth.signOut();S.err=m;S.role=null;S.page='login';render()};
+ if(error)return gagal('Gagal membaca profil: '+error.message);
+ if(!p||!p.aktif)return gagal('Akun belum aktif. Hubungi admin.');
+ ME={...p,id:session.user.id};weeks();
+ try{await loadAll()}catch(e){return gagal('Gagal memuat data: '+e.message)}
+ S.err='';S.role={ortu:'ortu',guru:'guru',admin:'adm'}[p.peran];S.page='home';S.kid=Object.keys(KIDS)[0]||'';render();scrollTo(0,0)}
+
+/* pembungkus tampilan */
+const _ortu=ortu,_guru=guru;
+ortu=function(){buildRep();const k=KIDS[S.kid];
+ if(!Object.keys(KIDS).length)return MSGSH('Beranda Orang Tua','Belum ada data anak yang terhubung ke akun ini. Hubungi sekolah.');
+ if(!k||!k.ok)return MSGSH('Beranda Orang Tua','Guru belum mengirim laporan perkembangan untuk '+S.kid+'. Laporan akan muncul di sini setelah dikirim.');
+ return _ortu()};
+guru=function(){if(!S.G.length)return shell([['home','Beranda','home'],['out','Keluar','out']],'home','Beranda Guru','<div class="cd"><p class="nt">Belum ada anak di kelompok Anda. Hubungi admin.</p></div>');return _guru()};
+
+/* aksi yang menyimpan ke Supabase */
+const _go=ACT.go;ACT.go=v=>{if(v=='out'){SB.auth.signOut();S.err=''}if(v!='input'){S.cal=null;if(S.iw!=5){S.iw=5;applyWeek()}}_go(v)};
+const baru=async()=>{await loadAll();render()};
+async function saveNilai(g,lv,note){
+ let r=await SB.from('penilaian').upsert({anak_id:g.id,guru_id:ME.id,minggu_mulai:fmt(MON[S.iw]),catatan_guru:note},{onConflict:'anak_id,minggu_mulai'}).select('id').single();
+ if(r.error)return toast('Gagal: '+r.error.message);
+ r=await SB.from('penilaian_aspek').upsert(lv.map((n,j)=>({penilaian_id:r.data.id,aspek_id:j+1,nilai:n})),{onConflict:'penilaian_id,aspek_id'});
+ if(r.error)return toast('Gagal: '+r.error.message);toast('Penilaian tersimpan');await baru()}
+ACT.svp=function(){const d=S.dr;if(d.lv.some(x=>!x)){d.err=1;return}saveNilai(S.G[d.i],[...d.lv],d.note)};
+async function setLap(g,st){const b=new Date(MON[S.iw]);b.setDate(b.getDate()+4);
+ const r=await SB.from('laporan').upsert({anak_id:g.id,jenis:'mingguan',periode_mulai:fmt(MON[S.iw]),periode_selesai:fmt(b),status:st,dibuat_oleh:ME.id},{onConflict:'anak_id,jenis,periode_mulai'});
+ if(r.error)return toast('Gagal: '+r.error.message);toast(st=='draft'?'Laporan dibuat, silakan ditinjau dulu':'Laporan terkirim ke orang tua');await baru()}
+ACT.mk=v=>{S.pv=+v;setLap(S.G[+v],'draft')};ACT.snd=v=>{setLap(S.G[+v],'terkirim')};
+
+/* admin */
+const _add=ACT.add,_edit=ACT.edit,INFO='Menambah/mengubah akun guru dan orang tua belum tersedia di sini (butuh Edge Function). Sementara lewat dashboard Supabase.';
+ACT.add=v=>v=='anak'?_add(v):toast(INFO);ACT.edit=v=>v.startsWith('anak')?_edit(v):toast(INFO);
+ACT.save=function(){const m=S.modal,v=COLS.anak.map((_,k)=>$('#f'+k).value.trim());if(!v[0]){m.vals=v;m.err=1;return}saveAnak(m,v)};
+async function saveAnak(m,v){const row={nama_lengkap:v[0],nisn:v[1]||null,tanggal_lahir:v[2]||null,kelompok_id:(KEL.find(k=>k.nama==v[3])||{}).id||null,nama_wali:v[4]||null};
+ const r=m.i>=0?await SB.from('anak').update(row).eq('id',S.AI[m.i]):await SB.from('anak').insert(row);
+ if(r.error)return toast('Gagal: '+(r.error.message.includes('nisn')?'NISN harus 10 digit angka dan belum dipakai anak lain.':r.error.message));
+ S.modal=null;toast('Data tersimpan');await baru()}
+ACT.del=function(v){const[e,i]=v.split(':');if(e!='anak')return toast('Hapus guru/orang tua lewat dashboard Supabase.');
+ if(!confirm('Nonaktifkan anak ini? Data penilaian tetap tersimpan.'))return;
+ SB.from('anak').update({aktif:false}).eq('id',S.AI[+i]).then(async r=>{if(r.error)return toast('Gagal: '+r.error.message);toast('Anak dinonaktifkan');await baru()})};
+ACT.tog=function(v){const id=S.ak[v];if(!id)return;const on=S.acc[v]!==false;
+ SB.from('profiles').update({aktif:!on}).eq('id',id).then(r=>{if(r.error)return toast('Gagal: '+r.error.message);S.acc[v]=!on;render();toast('Status akun diperbarui')})};
+ACT.rst=()=>toast('Reset password: ubah di dashboard Supabase (Authentication → Users).');
+ACT.bk=()=>toast('Cadangan dikelola lewat dashboard Supabase.');
+COLS.anak=["Nama","NISN","Tanggal Lahir","Kelompok","Nama Wali"];COLS.ortu=["Nama","No. Telepon","Username","Anak"];
+
+/* kalender penilaian: hanya Senin-Jumat, minggu berjalan dan 5 minggu sebelumnya */
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+S.iw=5;
+function applyWeek(){const w=S.iw;S.G.forEach(g=>{const k=KIDS[g.n];g.st=k.W[w]?1:0;g.lv=k.W[w]||[];g.note=k.N[w]||'';g.pv=k.F[Math.max(w-1,0)];g.rp=k.L2[w]?(k.L2[w].status=='terkirim'?'sent':'draft'):'none'})}
+function calHTML(){const lo=MON[0],hi=new Date(MON[5]);hi.setDate(hi.getDate()+4);
+ const sel=MON[S.iw],c=S.cal||(S.cal={y:sel.getFullYear(),m:sel.getMonth()});
+ const off=(new Date(c.y,c.m,1).getDay()+6)%7,days=new Date(c.y,c.m+1,0).getDate();let cells='<i></i>'.repeat(off);
+ for(let d=1;d<=days;d++){const dt=new Date(c.y,c.m,d),ok=(dt.getDay()+6)%7<5&&dt>=lo&&dt<=hi,inw=ok&&fmt(mon(dt))==fmt(sel);
+  cells+=`<button class="cl-d${inw?' on':''}"${ok?` data-a="pd:${fmt(dt)}"`:' disabled'}>${d}</button>`}
+ return `<p class="mu" style="margin:10px 0 0">Pilih tanggal penilaian (hanya Senin–Jumat)</p><div class="cal"><div class="cal-h"><button class="bs" data-a="cm:-1">‹</button><b>${BLN[c.m]} ${c.y}</b><button class="bs" data-a="cm:1">›</button></div><div class="cal-g">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span>${x}</span>`).join('')}${cells}</div></div><p class="nt" style="margin-bottom:0">Minggu yang dinilai: <b>${WL[S.iw]}</b>${S.iw==5?' (minggu ini)':''}</p>`}
+ACT.cm=v=>{const c=S.cal;c.m+=+v;if(c.m>11){c.m=0;c.y++}if(c.m<0){c.m=11;c.y--}};
+ACT.pd=v=>{const i=MON.findIndex(x=>fmt(x)==fmt(mon(new Date(v+'T00:00:00'))));if(i<0)return;S.iw=i;applyWeek();ACT.nilai(S.dr?S.dr.i:0)};
+const _render=render;render=function(){_render();if(S.modal&&S.modal.e=='anak'){const f=$('#f2');if(f)f.type='date'}};
+S.bk=[];S.err='';
+start();
+
+</script>
+</body>
+</html>

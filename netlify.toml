@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Frontend memanggil /api/* (same-origin), lalu Netlify meneruskan ke backend Rust.
+# Ganti URL backend di bawah setelah backend produksi siap.
+[[redirects]]
+  from = "/api/*"
+  to = "https://paud-rdm-backend.onrender.com/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
