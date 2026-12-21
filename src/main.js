@@ -809,7 +809,7 @@ function renderShell(contentHtml) {
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
           />
           <div class="lgi" style="display:none">SC</div>
-          <div>PAUD<br>SmartCare</div>
+          <div class="lg-teks">PAUD<br>SmartCare</div>
         </div>
         ${menu
           .map(
@@ -832,9 +832,11 @@ function renderShell(contentHtml) {
           )
           .join("")}
 
-        <div style="margin-top:auto;padding-top:16px;border-top:2px solid var(--ln)">
-          <div style="font-weight:800;font-size:14px">${namaTampil}</div>
-          <div class="mu" style="font-size:12px;margin-bottom:10px">${labelRole}</div>
+        <div class="sd-user">
+          <div class="sd-user-info">
+            <div style="font-weight:800;font-size:14px">${namaTampil}</div>
+            <div class="mu" style="font-size:12px;margin-bottom:10px">${labelRole}</div>
+          </div>
           <button class="bs" id="btn-logout" style="width:100%">Keluar</button>
         </div>
       </aside>
