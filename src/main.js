@@ -1,7 +1,8 @@
 // =============================================================================
-// PAUD SmartCare - src/main.js (VERSI REVISI FINAL)
+// PAUD SmartCare - src/main.js (VERSI REVISI FINAL + SINKRON CSS RESPONSIVE)
 //
 // Ringkasan perbaikan logika:
+// - Class dinamis `.tab-beranda` pada `.sh` agar logo di HP hanya tampil di Beranda.
 // - Akses data anak dibatasi per role: admin, guru (kelas ampu), ortu (anak terkait).
 // - Absensi, Siswa, Penilaian, dan Laporan tidak lagi menampilkan kelas di luar hak akses.
 // - Filter kelompok dinamis mengikuti kelas yang tersedia untuk user (guru tanpa opsi "Semua").
@@ -276,7 +277,9 @@ function getAnakByIdUntukUser(id) {
   if (userRole === "ortu") {
     return anakOrtuList.find((a) => String(a.id) === String(id)) || null;
   }
-  return getAnakTerfilterRole().find((a) => String(a.id) === String(id)) || null;
+  return (
+    getAnakTerfilterRole().find((a) => String(a.id) === String(id)) || null
+  );
 }
 
 // --- FUNGSI: getKelompokFilterOptions ---
@@ -502,7 +505,9 @@ async function loadMasterData() {
       .map((r) => String(r.anak_id));
     anakOrtuList = state.anak
       .filter((a) => myAnakIds.includes(String(a.id)))
-      .sort((a, b) => (a.nama_lengkap || "").localeCompare(b.nama_lengkap || "", "id"));
+      .sort((a, b) =>
+        (a.nama_lengkap || "").localeCompare(b.nama_lengkap || "", "id"),
+      );
   }
   normalizeSelectedKelompok();
   syncSelectedAnak();
@@ -801,7 +806,7 @@ function renderShell(contentHtml) {
         : guruAktif?.nama_lengkap || currentUser?.email;
 
   app.innerHTML = `
-    <div class="sh">
+    <div class="sh ${currentTab === "beranda" ? "tab-beranda" : ""}">
       <aside class="sd">
         <div class="lg">
           <img
@@ -848,7 +853,10 @@ function renderShell(contentHtml) {
     btn.addEventListener("click", () => {
       calOpen = false;
       currentTab = btn.dataset.tab;
-      if ((currentTab === "laporan" || currentTab === "perkembangan") && userRole !== "ortu") {
+      if (
+        (currentTab === "laporan" || currentTab === "perkembangan") &&
+        userRole !== "ortu"
+      ) {
         laporanAnakId = null;
       }
       render();
@@ -981,9 +989,10 @@ async function viewBerandaOrtu() {
       <h2 style="margin-top:0;font-size:18px">Ringkasan Perkembangan Anak</h2>
       <div class="mu" style="margin-bottom:14px">Periode ${terbaru ? fmtTanggal(terbaru.minggu_mulai) : "belum ada data"}</div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        ${state.aspek.map((a) => {
-          const sk = getSkala(avgAspek(a.id));
-          return `
+        ${state.aspek
+          .map((a) => {
+            const sk = getSkala(avgAspek(a.id));
+            return `
             <div class="pr">
               <div class="pr-row">
                 <div style="font-weight:800;font-size:14px;min-width:190px">${a.nama}</div>
@@ -996,11 +1005,13 @@ async function viewBerandaOrtu() {
               </div>
             </div>
           `;
-        }).join("")}
+          })
+          .join("")}
       </div>
     </div>
   `;
 }
+
 // --- FUNGSI: viewBerandaGuru ---
 async function viewBerandaGuru() {
   const semuaNilai = await loadSemuaPenilaian();
@@ -1337,8 +1348,12 @@ function viewAkunPengguna() {
 
 // --- FUNGSI: viewUbahSandi ---
 function viewUbahSandi() {
-  const email = String(currentUser?.email || "-").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]),
+  const email = String(currentUser?.email || "-").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
   );
 
   return `
@@ -2803,7 +2818,8 @@ async function viewPenilaian() {
   ) {
     selectedAnakId = daftarAnak[0]?.id || null;
   }
-  const anak = daftarAnak.find((a) => String(a.id) === String(selectedAnakId)) || null;
+  const anak =
+    daftarAnak.find((a) => String(a.id) === String(selectedAnakId)) || null;
   const bisaNilai = bolehNilaiAnak(anak);
   const [riwayat, liburMap] = await Promise.all([
     anak ? loadPenilaian(anak.id) : Promise.resolve([]),
@@ -3017,108 +3033,113 @@ async function viewLaporan() {
     if (!anak) {
       laporanAnakId = null;
     } else {
-    const riwayatAnak = semuaNilai
-      .filter((p) => String(p.anak_id) === String(laporanAnakId))
-      .sort((a, b) => a.minggu_mulai.localeCompare(b.minggu_mulai));
-    const terbaru = riwayatAnak[riwayatAnak.length - 1] || null;
-    const nilaiAspekRata = state.aspek.map((asp) => {
-      const vals = [];
-      riwayatAnak.forEach((r) => {
-        const f = (r.penilaian_aspek || []).find(
-          (pa) => pa.aspek_id === asp.id,
-        );
-        if (f) vals.push(Number(f.nilai));
+      const riwayatAnak = semuaNilai
+        .filter((p) => String(p.anak_id) === String(laporanAnakId))
+        .sort((a, b) => a.minggu_mulai.localeCompare(b.minggu_mulai));
+      const terbaru = riwayatAnak[riwayatAnak.length - 1] || null;
+      const nilaiAspekRata = state.aspek.map((asp) => {
+        const vals = [];
+        riwayatAnak.forEach((r) => {
+          const f = (r.penilaian_aspek || []).find(
+            (pa) => pa.aspek_id === asp.id,
+          );
+          if (f) vals.push(Number(f.nilai));
+        });
+        return {
+          id: asp.id,
+          nama: asp.nama,
+          nilai: vals.length
+            ? vals.reduce((s, n) => s + n, 0) / vals.length
+            : 1,
+        };
       });
-      return {
-        id: asp.id,
-        nama: asp.nama,
-        nilai: vals.length ? vals.reduce((s, n) => s + n, 0) / vals.length : 1,
-      };
-    });
-    const sliceData =
-      laporanMode === "mingguan" ? riwayatAnak.slice(-6) : riwayatAnak;
-    const linePoints = sliceData.map((r) => {
-      const paList = r.penilaian_aspek || [];
-      const val =
-        laporanAspekFilter === "avg"
-          ? paList.length
-            ? paList.reduce((s, pa) => s + Number(pa.nilai), 0) / paList.length
-            : 1
-          : paList.find(
-              (pa) => String(pa.aspek_id) === String(laporanAspekFilter),
-            )?.nilai || 1;
-      return { iso: r.minggu_mulai, val: Number(val) };
-    });
+      const sliceData =
+        laporanMode === "mingguan" ? riwayatAnak.slice(-6) : riwayatAnak;
+      const linePoints = sliceData.map((r) => {
+        const paList = r.penilaian_aspek || [];
+        const val =
+          laporanAspekFilter === "avg"
+            ? paList.length
+              ? paList.reduce((s, pa) => s + Number(pa.nilai), 0) /
+                paList.length
+              : 1
+            : paList.find(
+                (pa) => String(pa.aspek_id) === String(laporanAspekFilter),
+              )?.nilai || 1;
+        return { iso: r.minggu_mulai, val: Number(val) };
+      });
 
-    let periodeMulai = null;
-    let periodeSelesai = null;
-    if (terbaru?.minggu_mulai) {
-      const dRef = new Date(terbaru.minggu_mulai + "T00:00:00");
-      if (laporanMode === "mingguan") {
-        periodeMulai = terbaru.minggu_mulai;
-        const dJumat = new Date(dRef);
-        dJumat.setDate(dRef.getDate() + 4);
-        periodeSelesai = toISO(dJumat);
-      } else {
-        periodeMulai = toISO(new Date(dRef.getFullYear(), dRef.getMonth(), 1));
-        periodeSelesai = toISO(
-          new Date(dRef.getFullYear(), dRef.getMonth() + 1, 0),
-        );
-      }
-    }
-
-    let sudahTerkirim = false;
-    if (userRole !== "ortu" && periodeMulai) {
-      const { data: lapRow } = await supabase
-        .from("laporan")
-        .select("id, status")
-        .eq("anak_id", laporanAnakId)
-        .eq("jenis", laporanMode)
-        .eq("periode_mulai", periodeMulai)
-        .maybeSingle();
-      sudahTerkirim = lapRow?.status === "terkirim";
-    }
-
-    return `
-      <div class="top">
-        <div><h2>Laporan ${laporanMode === "mingguan" ? "Mingguan" : "Bulanan"} — ${anak?.nama_lengkap || ""}</h2><div class="mu">${anak?.kelompok?.nama || "-"} &bull; ${riwayatAnak.length} minggu tercatat</div></div>
-        ${userRole !== "ortu" ? `<button class="bs" id="btn-kembali-laporan">&larr; Kembali</button>` : ""}
-      </div>
-      <div class="tp">
-        <button class="rc ${laporanMode === "mingguan" ? "on" : ""}" data-lap-mode="mingguan">Mingguan</button>
-        <button class="rc ${laporanMode === "bulanan" ? "on" : ""}" data-lap-mode="bulanan">Bulanan</button>
-      </div>
-      <div class="cd"><h2 style="font-size:18px;margin-top:0">Ringkasan</h2>${legendaSkorHtml()}</div>
-      <div class="cd"><h2 style="font-size:18px;margin-top:0">Diagram Batang</h2>${buildBarChartHtml(nilaiAspekRata)}</div>
-      <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-        <div class="cd"><h2 style="font-size:18px;margin-top:0">Gambaran Keseimbangan</h2>${buildRadarSvg(nilaiAspekRata)}</div>
-        <div class="cd">
-          <h2 style="font-size:18px;margin-top:0">Diagram Garis</h2>
-          <div class="tp" style="margin:8px 0 12px">
-            <button class="rc ${laporanAspekFilter === "avg" ? "on" : ""}" data-lap-asp="avg">Rata-rata</button>
-            ${state.aspek.map((a) => `<button class="rc ${String(laporanAspekFilter) === String(a.id) ? "on" : ""}" data-lap-asp="${a.id}">${a.nama}</button>`).join("")}
-          </div>
-          ${buildLineChartSvg(linePoints)}
-        </div>
-      </div>
-      <div class="cd" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-        <div><b>Catatan guru:</b> ${terbaru?.catatan_guru || "Belum ada catatan."}</div>
-        ${
-          userRole !== "ortu"
-            ? `<button
-                class="bt"
-                id="btn-kirim-ortu"
-                data-anak-id="${escapeAttr(laporanAnakId)}"
-                data-jenis="${escapeAttr(laporanMode)}"
-                data-mulai="${escapeAttr(periodeMulai || "")}"
-                data-selesai="${escapeAttr(periodeSelesai || "")}"
-                data-ringkasan="${escapeAttr(terbaru?.catatan_guru || "")}"
-                ${sudahTerkirim || !periodeMulai ? "disabled" : ""}
-              >${sudahTerkirim ? "✓ Terkirim" : "Kirim ke Orang Tua"}</button>`
-            : ""
+      let periodeMulai = null;
+      let periodeSelesai = null;
+      if (terbaru?.minggu_mulai) {
+        const dRef = new Date(terbaru.minggu_mulai + "T00:00:00");
+        if (laporanMode === "mingguan") {
+          periodeMulai = terbaru.minggu_mulai;
+          const dJumat = new Date(dRef);
+          dJumat.setDate(dRef.getDate() + 4);
+          periodeSelesai = toISO(dJumat);
+        } else {
+          periodeMulai = toISO(
+            new Date(dRef.getFullYear(), dRef.getMonth(), 1),
+          );
+          periodeSelesai = toISO(
+            new Date(dRef.getFullYear(), dRef.getMonth() + 1, 0),
+          );
         }
-      </div>
-    `;
+      }
+
+      let sudahTerkirim = false;
+      if (userRole !== "ortu" && periodeMulai) {
+        const { data: lapRow } = await supabase
+          .from("laporan")
+          .select("id, status")
+          .eq("anak_id", laporanAnakId)
+          .eq("jenis", laporanMode)
+          .eq("periode_mulai", periodeMulai)
+          .maybeSingle();
+        sudahTerkirim = lapRow?.status === "terkirim";
+      }
+
+      return `
+        <div class="top">
+          <div><h2>Laporan ${laporanMode === "mingguan" ? "Mingguan" : "Bulanan"} — ${anak?.nama_lengkap || ""}</h2><div class="mu">${anak?.kelompok?.nama || "-"} &bull; ${riwayatAnak.length} minggu tercatat</div></div>
+          ${userRole !== "ortu" ? `<button class="bs" id="btn-kembali-laporan">&larr; Kembali</button>` : ""}
+        </div>
+        <div class="tp">
+          <button class="rc ${laporanMode === "mingguan" ? "on" : ""}" data-lap-mode="mingguan">Mingguan</button>
+          <button class="rc ${laporanMode === "bulanan" ? "on" : ""}" data-lap-mode="bulanan">Bulanan</button>
+        </div>
+        <div class="cd"><h2 style="font-size:18px;margin-top:0">Ringkasan</h2>${legendaSkorHtml()}</div>
+        <div class="cd"><h2 style="font-size:18px;margin-top:0">Diagram Batang</h2>${buildBarChartHtml(nilaiAspekRata)}</div>
+        <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+          <div class="cd"><h2 style="font-size:18px;margin-top:0">Gambaran Keseimbangan</h2>${buildRadarSvg(nilaiAspekRata)}</div>
+          <div class="cd">
+            <h2 style="font-size:18px;margin-top:0">Diagram Garis</h2>
+            <div class="tp" style="margin:8px 0 12px">
+              <button class="rc ${laporanAspekFilter === "avg" ? "on" : ""}" data-lap-asp="avg">Rata-rata</button>
+              ${state.aspek.map((a) => `<button class="rc ${String(laporanAspekFilter) === String(a.id) ? "on" : ""}" data-lap-asp="${a.id}">${a.nama}</button>`).join("")}
+            </div>
+            ${buildLineChartSvg(linePoints)}
+          </div>
+        </div>
+        <div class="cd" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+          <div><b>Catatan guru:</b> ${terbaru?.catatan_guru || "Belum ada catatan."}</div>
+          ${
+            userRole !== "ortu"
+              ? `<button
+                  class="bt"
+                  id="btn-kirim-ortu"
+                  data-anak-id="${escapeAttr(laporanAnakId)}"
+                  data-jenis="${escapeAttr(laporanMode)}"
+                  data-mulai="${escapeAttr(periodeMulai || "")}"
+                  data-selesai="${escapeAttr(periodeSelesai || "")}"
+                  data-ringkasan="${escapeAttr(terbaru?.catatan_guru || "")}"
+                  ${sudahTerkirim || !periodeMulai ? "disabled" : ""}
+                >${sudahTerkirim ? "✓ Terkirim" : "Kirim ke Orang Tua"}</button>`
+              : ""
+          }
+        </div>
+      `;
     }
   }
 
@@ -3138,14 +3159,16 @@ async function viewLaporan() {
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
-      ${filteredAnak.length ? filteredAnak
-        .map((a) => {
-          const list = mapByAnak[a.id] || [];
-          const adaMingguIni = list.some(
-            (p) => p.minggu_mulai === rentang.senin,
-          );
-          const sudahAda = list.length > 0;
-          return `
+      ${
+        filteredAnak.length
+          ? filteredAnak
+              .map((a) => {
+                const list = mapByAnak[a.id] || [];
+                const adaMingguIni = list.some(
+                  (p) => p.minggu_mulai === rentang.senin,
+                );
+                const sudahAda = list.length > 0;
+                return `
           <div class="cd" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px">
             <div><div style="font-weight:800">${a.nama_lengkap}</div><div class="mu">${a.kelompok?.nama || "-"} &bull; ${list.length} minggu tercatat</div></div>
             <div style="display:flex;align-items:center;gap:10px">
@@ -3153,8 +3176,10 @@ async function viewLaporan() {
               <button class="bs" data-buka-laporan="${a.id}">${sudahAda ? "Lihat Grafik" : "Nilai Dulu"}</button>
             </div>
           </div>`;
-        })
-        .join("") : `<div class="cd"><p class="mu" style="margin:0">Belum ada data anak untuk filter ini.</p></div>`}
+              })
+              .join("")
+          : `<div class="cd"><p class="mu" style="margin:0">Belum ada data anak untuk filter ini.</p></div>`
+      }
     </div>
   `;
 }
@@ -3175,7 +3200,13 @@ async function render() {
   if (currentTab === "absensi" && userRole !== "guru") {
     currentTab = "beranda";
   }
-  if ((currentTab === "akun" || currentTab === "data_guru" || currentTab === "data_ortu" || currentTab === "backup") && userRole !== "admin") {
+  if (
+    (currentTab === "akun" ||
+      currentTab === "data_guru" ||
+      currentTab === "data_ortu" ||
+      currentTab === "backup") &&
+    userRole !== "admin"
+  ) {
     currentTab = "beranda";
   }
   if (currentTab === "rdm" && userRole === "ortu") {
@@ -3208,61 +3239,69 @@ async function render() {
   }
 
   if (currentTab === "ubah_sandi") {
-    app.querySelector("#form-ubah-sandi")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const lama = app.querySelector("#ubah-pass-lama").value;
-      const baru = app.querySelector("#ubah-pass-baru").value;
-      const ulang = app.querySelector("#ubah-pass-ulang").value;
+    app
+      .querySelector("#form-ubah-sandi")
+      ?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const lama = app.querySelector("#ubah-pass-lama").value;
+        const baru = app.querySelector("#ubah-pass-baru").value;
+        const ulang = app.querySelector("#ubah-pass-ulang").value;
 
-      if (baru.length < 6) {
-        toast("Password baru minimal 6 karakter.");
-        return;
-      }
-      if (baru !== ulang) {
-        toast("Konfirmasi password baru belum cocok.");
-        return;
-      }
-
-      const email = currentUser?.email;
-      if (!email) {
-        toast("Email akun tidak ditemukan. Silakan login ulang.");
-        return;
-      }
-
-      const btn = app.querySelector("#btn-ubah-sandi");
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Menyimpan...";
-      }
-
-      try {
-        const { error: verifikasiError } = await supabase.auth.signInWithPassword({
-          email,
-          password: lama,
-        });
-        if (verifikasiError) throw new Error("Password lama salah.");
-
-        const { error } = await supabase.auth.updateUser({ password: baru });
-        if (error) throw error;
-
-        app.querySelector("#form-ubah-sandi").reset();
-        toast("Password berhasil diubah. Gunakan password baru saat login berikutnya.");
-      } catch (err) {
-        toast(err.message || "Gagal mengubah password.");
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Simpan Password Baru";
+        if (baru.length < 6) {
+          toast("Password baru minimal 6 karakter.");
+          return;
         }
-      }
-    });
+        if (baru !== ulang) {
+          toast("Konfirmasi password baru belum cocok.");
+          return;
+        }
+
+        const email = currentUser?.email;
+        if (!email) {
+          toast("Email akun tidak ditemukan. Silakan login ulang.");
+          return;
+        }
+
+        const btn = app.querySelector("#btn-ubah-sandi");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Menyimpan...";
+        }
+
+        try {
+          const { error: verifikasiError } =
+            await supabase.auth.signInWithPassword({
+              email,
+              password: lama,
+            });
+          if (verifikasiError) throw new Error("Password lama salah.");
+
+          const { error } = await supabase.auth.updateUser({ password: baru });
+          if (error) throw error;
+
+          app.querySelector("#form-ubah-sandi").reset();
+          toast(
+            "Password berhasil diubah. Gunakan password baru saat login berikutnya.",
+          );
+        } catch (err) {
+          toast(err.message || "Gagal mengubah password.");
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Simpan Password Baru";
+          }
+        }
+      });
   }
 
   app.querySelectorAll("[data-go]").forEach((btn) =>
     btn.addEventListener("click", () => {
       calOpen = false;
       currentTab = btn.dataset.go;
-      if ((currentTab === "laporan" || currentTab === "perkembangan") && userRole !== "ortu") {
+      if (
+        (currentTab === "laporan" || currentTab === "perkembangan") &&
+        userRole !== "ortu"
+      ) {
         laporanAnakId = null;
       }
       render();
@@ -3470,11 +3509,10 @@ async function render() {
           );
         }
       } else if (mode === "baru") {
-        const { data: authData, error: authErr } =
-          await supabase.auth.signUp({
-            email: newOrtuEmail,
-            password: newOrtuPass,
-          });
+        const { data: authData, error: authErr } = await supabase.auth.signUp({
+          email: newOrtuEmail,
+          password: newOrtuPass,
+        });
         if (authErr)
           toast("Anak masuk, tapi gagal buat akun ortu: " + authErr.message);
         else if (authData?.user?.id) {
@@ -3578,11 +3616,10 @@ async function render() {
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
 
-      const { data: authData, error: authErr } =
-        await supabase.auth.signUp({
-          email,
-          password,
-        });
+      const { data: authData, error: authErr } = await supabase.auth.signUp({
+        email,
+        password,
+      });
       if (authErr) {
         toast("Gagal membuat akun: " + authErr.message);
         btn.disabled = false;
@@ -3742,7 +3779,10 @@ async function render() {
     const periodeSelesai = btn.dataset.selesai;
     const ringkasan = btn.dataset.ringkasan.trim() || null;
 
-    if (!getAnakByIdUntukUser(anakId) || !bolehNilaiAnak(getAnakByIdUntukUser(anakId))) {
+    if (
+      !getAnakByIdUntukUser(anakId) ||
+      !bolehNilaiAnak(getAnakByIdUntukUser(anakId))
+    ) {
       toast("Anda tidak memiliki akses untuk mengirim laporan anak ini.");
       return;
     }
@@ -4053,11 +4093,9 @@ async function init() {
 }
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker
-    .register("/sw.js")
-    .catch(() => {
-      // Service worker gagal didaftarkan (misalnya context tidak aman).
-    });
+  navigator.serviceWorker.register("/sw.js").catch(() => {
+    // Service worker gagal didaftarkan (misalnya context tidak aman).
+  });
 }
 
 init();

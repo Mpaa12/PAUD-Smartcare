@@ -176,8 +176,22 @@ body {
   }
 }
 
-/* Animasi menu sengaja dipertahankan di semua perangkat, termasuk HP. */
+@keyframes floatGuru {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
 
+.nav-ico img[src="/icon-guru.png"],
+.qi img[src="/icon-guru.png"] {
+  animation: floatGuru 2.4s ease-in-out infinite;
+}
+
+/* ===== MAIN CONTENT ===== */
 .mn {
   flex: 1;
   padding: 26px 28px;
@@ -230,7 +244,6 @@ body {
   animation: floatY 3.2s ease-in-out infinite;
 }
 
-/* Emoji ceria: tiap bagian bergerak sendiri (gelombang), tetap mengambang */
 .hero-deco-ceria span {
   display: inline-block;
   animation: heroCeria 1.8s ease-in-out infinite;
@@ -283,233 +296,7 @@ body {
   }
 }
 
-/* ===== RESPONSIVE: HP & TABLET ===== */
-@media (max-width: 900px) {
-  .sh {
-    flex-direction: column;
-  }
-
-  .sd {
-    width: 100%;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-right: 0;
-    border-bottom: 2px solid var(--ln);
-    overflow-x: auto;
-    overflow-y: hidden;
-    position: sticky;
-    top: 0;
-    z-index: 60;
-    scrollbar-width: none;
-  }
-
-  .sd::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lg {
-    flex-shrink: 0;
-    padding: 0 6px 0 0;
-    font-size: 14px;
-  }
-
-  .lgi,
-  .lgi-img {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-  }
-
-  .ni {
-    width: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-
-  .nav-ico {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-  }
-
-  .nav-ico img {
-    width: 20px;
-    height: 20px;
-  }
-
-  .sd-user {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 0 auto;
-    padding: 0;
-    border: 0;
-    flex-shrink: 0;
-  }
-
-  .sd-user-info {
-    font-size: 12px;
-    white-space: nowrap;
-  }
-
-  .sd-user-info .mu {
-    display: none;
-  }
-
-  .sd-user #btn-logout {
-    width: auto !important;
-    padding: 6px 10px;
-    white-space: nowrap;
-  }
-
-  .mn {
-    padding: 16px;
-    gap: 14px;
-  }
-
-  .hero {
-    padding: 20px;
-    border-radius: 20px;
-  }
-
-  .hero h1 {
-    font-size: 22px;
-  }
-
-  .hero p {
-    max-width: 100%;
-    font-size: 13px;
-  }
-
-  .hero-char {
-    width: 100px;
-    max-height: 115px;
-    right: 10px;
-  }
-
-  .qa {
-    max-width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .g3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .top h2 {
-    font-size: 20px;
-  }
-
-  .st {
-    font-size: 30px;
-  }
-
-  input,
-  select,
-  textarea {
-    max-width: 100%;
-  }
-
-  .tb {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .sc table {
-    min-width: 520px;
-  }
-
-  .cal-popup {
-    width: min(310px, calc(100vw - 32px));
-  }
-
-  #toast {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    text-align: center;
-  }
-}
-
-@media (max-width: 720px) {
-  .hero-deco {
-    position: static;
-    right: auto;
-    justify-content: flex-start;
-    max-width: 100%;
-    margin-bottom: 8px;
-    font-size: 17px;
-  }
-}
-
-@media (max-width: 520px) {
-  .lg-teks,
-  .sd-user-info {
-    display: none;
-  }
-
-  .ni {
-    font-size: 0;
-    padding: 8px;
-  }
-
-  .nav-ico {
-    font-size: 15px;
-  }
-
-  .nav-emoji {
-    font-size: 18px;
-  }
-
-  .nav-emoji-badge {
-    font-size: 11px;
-  }
-
-  .mn {
-    padding: 12px;
-  }
-
-  .hero {
-    padding: 16px;
-  }
-
-  .hero h1 {
-    font-size: 20px;
-  }
-
-  .hero-char {
-    width: 78px;
-    max-height: 92px;
-    opacity: 0.9;
-  }
-
-  .hero-deco {
-    font-size: 15px;
-  }
-
-  .qa,
-  .g3 {
-    grid-template-columns: 1fr !important;
-  }
-
-  .cd {
-    padding: 16px;
-    border-radius: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-deco,
-  .hero-deco-ceria span,
-  .hero-char {
-    animation: none;
-  }
-}
-
+/* ===== QUICK ACTIONS ===== */
 .qa {
   position: relative;
   z-index: 2;
@@ -631,6 +418,7 @@ body {
 }
 .sc {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -723,6 +511,7 @@ textarea {
   font-size: 14px;
   outline: none;
   background: #fff;
+  max-width: 100%;
 }
 
 input:focus,
@@ -768,6 +557,7 @@ textarea:focus {
 .cal-wrap {
   position: relative;
 }
+
 .cal-trigger {
   width: 100%;
   display: flex;
@@ -801,6 +591,7 @@ textarea:focus {
   gap: 6px;
   margin-bottom: 10px;
 }
+
 .cal-nav {
   border: 0;
   background: var(--butter-soft);
@@ -811,16 +602,19 @@ textarea:focus {
   font-weight: 900;
   cursor: pointer;
 }
+
 .cal-month-year {
   display: flex;
   gap: 4px;
 }
+
 .cal-month-year select,
 .cal-month-year input {
   padding: 4px 6px;
   font-size: 12px;
   width: auto;
 }
+
 .cal-days-head {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -830,11 +624,13 @@ textarea:focus {
   color: var(--mu);
   margin-bottom: 6px;
 }
+
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 3px;
 }
+
 .cal-day {
   border: 0;
   background: transparent;
@@ -844,20 +640,25 @@ textarea:focus {
   font-weight: 700;
   cursor: pointer;
 }
+
 .cal-day.other-month {
   opacity: 0.35;
 }
+
 .cal-day.sunday,
 .cal-day.holiday {
   color: #dc2626;
 }
+
 .cal-day.in-week {
   background: var(--butter-soft);
 }
+
 .cal-day.selected {
   background: #f59e0b;
   color: #fff;
 }
+
 .cal-footer {
   display: flex;
   align-items: center;
@@ -865,6 +666,7 @@ textarea:focus {
   margin-top: 10px;
   font-size: 11px;
 }
+
 .cal-today-btn {
   border: 0;
   background: var(--peach-soft);
@@ -874,165 +676,49 @@ textarea:focus {
   font-weight: 800;
   cursor: pointer;
 }
-@keyframes floatGuru {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
 
-.nav-ico img[src="/icon-guru.png"],
-.qi img[src="/icon-guru.png"] {
-  animation: floatGuru 2.4s ease-in-out infinite;
-}
-
-/* ===== HP: VERSI MINI DARI LAPTOP ===== */
-@media (max-width: 520px) {
-  /* menu atas: ikon + tulisan kecil */
-  .sd {
-    padding: 6px 8px;
-    gap: 4px;
-  }
-  .ni {
-    flex-direction: column;
-    gap: 2px;
-    font-size: 10px;
-    padding: 5px 7px;
-  }
-  .lgi,
-  .lgi-img {
-    width: 30px;
-    height: 30px;
-  }
-
-  .mn {
-    padding: 10px;
-    gap: 10px;
-  }
-  .top h2 {
-    font-size: 17px;
-  }
-  .mu {
-    font-size: 11px;
-  }
-  .ch {
-    font-size: 10px;
-    padding: 3px 8px;
-  }
-
-  /* banner beranda */
-  .hero {
-    padding: 12px;
-    border-radius: 16px;
-  }
-  .hero h1 {
-    font-size: 16px;
-    padding-right: 70px;
-  }
-  .hero p {
-    font-size: 11px;
-    margin: 4px 0 10px;
-    padding-right: 70px;
-  }
-  .hero-deco {
-    font-size: 11px;
-    gap: 4px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-    padding-right: 70px;
-  }
-  .hero-char {
-    width: 62px;
-    max-height: 72px;
-    top: 10px;
-    bottom: auto;
-    right: 8px;
-  }
-
-  /* 3 tombol berjajar seperti di laptop */
-  .qa {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
-  }
-  .qb {
-    flex-direction: column;
-    text-align: center;
-    gap: 4px;
-    padding: 8px 4px;
-    font-size: 10.5px;
-    border-radius: 12px;
-  }
-  .qb small {
-    display: none;
-  }
-  .qi {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-  }
-  .qi img {
-    width: 21px;
-    height: 21px;
-  }
-
-  /* kartu angka tetap berjajar */
-  .g3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
-  }
-  .g3[style*="repeat(4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
-  .g3[style*="auto-fit"] {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .g3 > .cd {
-    padding: 8px !important;
-    overflow-wrap: anywhere;
-  }
-  .st {
-    font-size: 22px;
-    margin: 2px 0;
-  }
-
-  /* kartu, tombol, tabel */
-  .cd {
-    padding: 12px;
-    border-radius: 14px;
-  }
-  .cd h2 {
-    font-size: 14px !important;
-  }
-  .cd p {
-    font-size: 12px;
-  }
-  .bt,
-  .bs,
-  .rc {
-    font-size: 11px;
-    padding: 6px 10px;
-  }
-  th,
-  td {
-    font-size: 11px;
-    padding: 7px 6px;
-  }
-}
-
-/* ===== OVERRIDE RESPONSIVE HP: SIDEBAR DI BAWAH & LOGO DI POJOK KANAN ATAS ===== */
+/* ===== RESPONSIVE: TABLET & HP (<= 900px) ===== */
 @media (max-width: 900px) {
   .sh {
     display: block;
     min-height: 100vh;
   }
 
-  /* Sembunyikan/lepaskan .sd dari posisi sticky atas, jadikan bottom bar */
+  /* Logo hanya tampil di Beranda & ikut scroll */
+  .sh:not(.tab-beranda) .lg {
+    display: none;
+  }
+
+  .sh.tab-beranda .lg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: #fffaf0;
+    border: 1.5px solid var(--ln);
+    border-radius: 16px;
+    font-size: 14px;
+  }
+
+  .sh.tab-beranda .lgi,
+  .sh.tab-beranda .lgi-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .sh.tab-beranda .lg-teks {
+    display: block;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  /* Sidebar jadi Bottom Navigation Bar */
   .sd {
-    position: fixed !important;
-    top: auto !important;
+    position: fixed;
+    top: auto;
     bottom: 0;
     left: 0;
     right: 0;
@@ -1043,62 +729,137 @@ textarea:focus {
     gap: 6px;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     border-right: 0;
-    border-bottom: 0;
     border-top: 2px solid var(--ln);
     background: #fffaf0;
     box-shadow: 0 -6px 20px rgba(120, 53, 15, 0.1);
     overflow-x: auto;
     overflow-y: hidden;
+    scrollbar-width: none;
     z-index: 90;
   }
 
-  /* Logo sekolah pindah ke pojok kanan atas */
-  .lg {
-    position: fixed;
-    top: 10px;
-    right: 12px;
-    z-index: 85;
-    padding: 4px;
-    gap: 0;
-    background: rgba(255, 250, 240, 0.92);
-    border: 1.5px solid var(--ln);
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(120, 53, 15, 0.1);
-  }
-
-  .lg-teks {
+  .sd::-webkit-scrollbar {
     display: none;
   }
 
-  .lgi,
-  .lgi-img {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+  .ni {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
-  /* Kasih ruang atas untuk logo & ruang bawah untuk bottom bar */
-  .mn {
-    padding: 58px 12px 86px;
-    gap: 10px;
+  .nav-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .nav-ico img {
+    width: 20px;
+    height: 20px;
   }
 
   .sd-user {
-    margin-top: 0;
-    margin-left: auto;
-    padding-top: 0;
-    border-top: 0;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
     display: flex;
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
   }
 
+  .sd-user-info {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .sd-user-info .mu {
+    display: none;
+  }
+
+  .sd-user #btn-logout {
+    width: auto !important;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  /* Main content + ruang untuk bottom bar */
+  .mn {
+    padding: 14px 12px 86px;
+    gap: 12px;
+  }
+
+  .hero {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .hero p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .hero-deco {
+    position: static;
+    right: auto;
+    justify-content: flex-start;
+    max-width: 100%;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .hero-char {
+    width: 96px;
+    max-height: 110px;
+    right: 10px;
+  }
+
+  .qa {
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top h2 {
+    font-size: 20px;
+  }
+
+  .st {
+    font-size: 30px;
+  }
+
+  .tb {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sc table {
+    min-width: 520px;
+  }
+
+  .cal-popup {
+    width: min(310px, calc(100vw - 32px));
+  }
+
   #toast {
+    left: 16px;
+    right: 16px;
     bottom: 84px;
+    text-align: center;
   }
 }
 
+/* ===== RESPONSIVE: HP KECIL (<= 520px) ===== */
 @media (max-width: 520px) {
   .sd {
     gap: 4px;
@@ -1110,10 +871,7 @@ textarea:focus {
     justify-content: center;
     align-items: center;
     gap: 2px;
-    width: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
-    font-size: 9.5px !important;
+    font-size: 10px;
     line-height: 1.1;
     padding: 5px 7px;
     border-radius: 12px;
@@ -1130,6 +888,14 @@ textarea:focus {
     height: 18px;
   }
 
+  .nav-emoji {
+    font-size: 16px;
+  }
+
+  .nav-emoji-badge {
+    font-size: 10px;
+  }
+
   .sd-user-info,
   .sd-user .mu {
     display: none;
@@ -1141,6 +907,119 @@ textarea:focus {
   }
 
   .mn {
-    padding: 54px 10px 82px;
+    padding: 12px 10px 82px;
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .hero h1 {
+    font-size: 18px;
+    padding-right: 72px;
+  }
+
+  .hero p {
+    font-size: 12px;
+    margin: 4px 0 12px;
+    padding-right: 72px;
+  }
+
+  .hero-deco {
+    font-size: 12px;
+    gap: 4px;
+    margin-bottom: 6px;
+    padding-right: 72px;
+  }
+
+  .hero-char {
+    width: 66px;
+    max-height: 76px;
+    top: 10px;
+    bottom: auto;
+    right: 8px;
+    opacity: 0.95;
+  }
+
+  .qa,
+  .g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .qb {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding: 10px 8px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  .qb small {
+    display: none;
+  }
+
+  .qi {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .qi img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cd {
+    padding: 14px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .st {
+    font-size: 24px;
+    margin: 4px 0 6px;
+  }
+
+  .top h2 {
+    font-size: 18px;
+  }
+
+  .mu {
+    font-size: 12px;
+  }
+
+  .ch {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .bt,
+  .bs,
+  .rc {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  th,
+  td {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
+
+/* ===== AKSESIBILITAS: REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-deco,
+  .hero-deco-ceria span,
+  .hero-char,
+  .nav-emoji,
+  .nav-emoji-badge,
+  .nav-ico img[src="/icon-guru.png"],
+  .qi img[src="/icon-guru.png"] {
+    animation: none;
   }
 }
