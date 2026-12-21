@@ -1021,3 +1021,126 @@ textarea:focus {
     padding: 7px 6px;
   }
 }
+
+/* ===== OVERRIDE RESPONSIVE HP: SIDEBAR DI BAWAH & LOGO DI POJOK KANAN ATAS ===== */
+@media (max-width: 900px) {
+  .sh {
+    display: block;
+    min-height: 100vh;
+  }
+
+  /* Sembunyikan/lepaskan .sd dari posisi sticky atas, jadikan bottom bar */
+  .sd {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 2px solid var(--ln);
+    background: #fffaf0;
+    box-shadow: 0 -6px 20px rgba(120, 53, 15, 0.1);
+    overflow-x: auto;
+    overflow-y: hidden;
+    z-index: 90;
+  }
+
+  /* Logo sekolah pindah ke pojok kanan atas */
+  .lg {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 85;
+    padding: 4px;
+    gap: 0;
+    background: rgba(255, 250, 240, 0.92);
+    border: 1.5px solid var(--ln);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(120, 53, 15, 0.1);
+  }
+
+  .lg-teks {
+    display: none;
+  }
+
+  .lgi,
+  .lgi-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  /* Kasih ruang atas untuk logo & ruang bawah untuk bottom bar */
+  .mn {
+    padding: 58px 12px 86px;
+    gap: 10px;
+  }
+
+  .sd-user {
+    margin-top: 0;
+    margin-left: auto;
+    padding-top: 0;
+    border-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  #toast {
+    bottom: 84px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sd {
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .ni {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 9.5px !important;
+    line-height: 1.1;
+    padding: 5px 7px;
+    border-radius: 12px;
+  }
+
+  .nav-ico {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+  }
+
+  .nav-ico img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sd-user-info,
+  .sd-user .mu {
+    display: none;
+  }
+
+  .sd-user #btn-logout {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .mn {
+    padding: 54px 10px 82px;
+  }
+}
