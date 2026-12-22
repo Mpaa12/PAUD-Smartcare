@@ -23,7 +23,7 @@ self.addEventListener("push", (event) => {
   const url = data.url || "/";
   const opsi = {
     body: data.body || "Ada kabar baru dari sekolah.",
-    icon: data.icon || "/icon-laporan.png",
+    icon: data.icon || "/icon-animasi/icon-laporan.png",
     badge: data.badge || "/favicon.svg",
     tag: data.tag || "paud-smartcare",
     renotify: true,

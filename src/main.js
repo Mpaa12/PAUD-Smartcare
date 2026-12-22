@@ -554,7 +554,7 @@ function renderLogin(pesanError = "") {
   app.innerHTML = `
     <div style="
       position:relative; min-height:100dvh; width:100%;
-      background: url('/bg-login.jpg') center/cover no-repeat;
+      background: url('/icon-animasi/bg-login.jpg') center/cover no-repeat;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
       padding:clamp(14px, 3vw, 24px); box-sizing:border-box; overflow-y:auto;
     ">
@@ -576,7 +576,7 @@ function renderLogin(pesanError = "") {
         box-sizing:border-box;
       ">
         <img
-          src="/logo-sekolah.jpeg" alt="Logo Sekolah"
+          src="/icon-animasi/logo-sekolah.jpeg" alt="Logo Sekolah"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
           style="width:clamp(58px, 14vw, 74px);height:clamp(58px, 14vw, 74px);object-fit:contain;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.1));"
         />
@@ -668,19 +668,19 @@ function getMenuByRole() {
     return [
       {
         id: "beranda",
-        img: "/icon-beranda.png",
+        img: "/icon-animasi/icon-beranda.png",
         bg: "#ffedd5",
         label: "Beranda",
       },
       {
         id: "perkembangan",
-        img: "/icon-nilai.png",
+        img: "/icon-animasi/icon-nilai.png",
         bg: "#fef3c7",
         label: "Perkembangan",
       },
       {
         id: "anak_saya",
-        img: "/icon-siswa.png",
+        img: "/icon-animasi/icon-siswa.png",
         bg: "#dcfce7",
         label: "Anak Saya",
       },
@@ -696,37 +696,37 @@ function getMenuByRole() {
     return [
       {
         id: "beranda",
-        img: "/icon-beranda.png",
+        img: "/icon-animasi/icon-beranda.png",
         bg: "#ffedd5",
         label: "Beranda",
       },
       {
         id: "data_guru",
-        img: "/icon-guru.png",
+        img: "/icon-animasi/icon-guru.png",
         bg: "#dbeafe",
         label: "Data Guru",
       },
       {
         id: "siswa",
-        img: "/icon-siswa.png",
+        img: "/icon-animasi/icon-siswa.png",
         bg: "#dcfce7",
         label: "Data Anak",
       },
       {
         id: "data_ortu",
-        img: "/icon-laporan.png",
+        img: "/icon-animasi/icon-laporan.png",
         bg: "#fce7f3",
         label: "Data Orang Tua",
       },
       {
         id: "akun",
-        img: "/icon-nilai.png",
+        img: "/icon-animasi/icon-nilai.png",
         bg: "#fef3c7",
         label: "Akun Pengguna",
       },
       {
         id: "backup",
-        img: "/icon-rekap.png",
+        img: "/icon-animasi/icon-rekap.png",
         bg: "#f3e8ff",
         label: "Backup Data",
       },
@@ -748,21 +748,21 @@ function getMenuByRole() {
   return [
     {
       id: "beranda",
-      img: "/icon-beranda.png",
+      img: "/icon-animasi/icon-beranda.png",
       bg: "#ffedd5",
       label: "Beranda",
     },
-    { id: "siswa", img: "/icon-siswa.png", bg: "#dcfce7", label: "Data Anak" },
-    { id: "absensi", img: "/icon-rekap.png", bg: "#e0f2fe", label: "Absensi" },
+    { id: "siswa", img: "/icon-animasi/icon-siswa.png", bg: "#dcfce7", label: "Data Anak" },
+    { id: "absensi", img: "/icon-animasi/icon-rekap.png", bg: "#e0f2fe", label: "Absensi" },
     {
       id: "penilaian",
-      img: "/icon-nilai.png",
+      img: "/icon-animasi/icon-nilai.png",
       bg: "#fef3c7",
       label: "Input Perkembangan",
     },
     {
       id: "laporan",
-      img: "/icon-laporan.png",
+      img: "/icon-animasi/icon-laporan.png",
       bg: "#fce7f3",
       label: "Laporan",
     },
@@ -811,7 +811,7 @@ function renderShell(contentHtml) {
       <aside class="sd">
         <div class="lg">
           <img
-            src="/logo-sekolah.jpeg" alt="Logo RA Al-Ukhuwah" class="lgi-img"
+            src="/icon-animasi/logo-sekolah.jpeg" alt="Logo RA Al-Ukhuwah" class="lgi-img"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
           />
           <div class="lgi" style="display:none">SC</div>
@@ -950,18 +950,18 @@ async function viewBerandaOrtu() {
       <div class="hero-deco hero-deco-ceria" aria-hidden="true"><span>📚 Belajar</span><span>✨</span><span>🎈 Bermain</span><span>✨</span><span>🌱 Tumbuh</span><span>🌈</span></div>
       <h1>Selamat datang, Ayah/Bunda</h1>
       <p>Lihat kabar dan perkembangan <b>${anak?.nama_lengkap || "ananda"}</b> di sekolah.</p>
-      <img src="/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
+      <img src="/icon-animasi/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
       <div class="qa">
         <button class="qb" data-go="perkembangan">
-          <div class="qi" style="background:#fef3c7"><img src="/icon-nilai.png" alt="Perkembangan" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#fef3c7"><img src="/icon-animasi/icon-nilai.png" alt="Perkembangan" onerror="this.style.display='none'" /></div>
           <div>Lihat Perkembangan<small>Nilai 6 aspek belajar</small></div>
         </button>
         <button class="qb" data-go="perkembangan">
-          <div class="qi" style="background:#dcfce7"><img src="/icon-laporan.png" alt="Laporan" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#dcfce7"><img src="/icon-animasi/icon-laporan.png" alt="Laporan" onerror="this.style.display='none'" /></div>
           <div>Lihat Laporan<small>Mingguan &amp; bulanan</small></div>
         </button>
         <button class="qb" data-go="anak_saya">
-          <div class="qi" style="background:#fce7f3"><img src="/icon-siswa.png" alt="Anak Saya" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#fce7f3"><img src="/icon-animasi/icon-siswa.png" alt="Anak Saya" onerror="this.style.display='none'" /></div>
           <div>Anak Saya<small>Biodata dan data anak</small></div>
         </button>
       </div>
@@ -1058,18 +1058,18 @@ async function viewBerandaGuru() {
       <div class="hero-deco hero-deco-ceria" aria-hidden="true"><span>☁️</span><span>✨</span><span>⭐</span><span>🎵</span><span>🌈</span></div>
       <h1>Selamat datang, ${guruAktif?.nama_lengkap || "Guru"}</h1>
       <p>Nilai perkembangan anak seminggu sekali, catat absensi harian, lalu kirim laporannya ke orang tua.</p>
-      <img src="/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
+      <img src="/icon-animasi/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
       <div class="qa">
         <button class="qb" data-go="absensi">
-          <div class="qi" style="background:#e0f2fe"><img src="/icon-rekap.png" alt="Absensi" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#e0f2fe"><img src="/icon-animasi/icon-rekap.png" alt="Absensi" onerror="this.style.display='none'" /></div>
           <div>Absensi Harian<small>Hadir hari ini: ${hadirHariIni}</small></div>
         </button>
         <button class="qb" data-go="penilaian">
-          <div class="qi" style="background:#ffedd5"><img src="/icon-nilai.png" alt="Input Perkembangan" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#ffedd5"><img src="/icon-animasi/icon-nilai.png" alt="Input Perkembangan" onerror="this.style.display='none'" /></div>
           <div>Input Perkembangan<small>Cukup sekali seminggu</small></div>
         </button>
         <button class="qb" data-go="laporan">
-          <div class="qi" style="background:#dcfce7"><img src="/icon-laporan.png" alt="Buat Laporan" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#dcfce7"><img src="/icon-animasi/icon-laporan.png" alt="Buat Laporan" onerror="this.style.display='none'" /></div>
           <div>Buat Laporan<small>Tinjau lalu kirim</small></div>
         </button>
       </div>
@@ -1121,18 +1121,18 @@ function viewBerandaAdmin() {
       <div class="hero-deco hero-deco-ceria" aria-hidden="true"><span>📚 Belajar</span><span>✨</span><span>🎈 Bermain</span><span>✨</span><span>🌱 Tumbuh</span><span>🌈</span></div>
       <h1>Selamat datang, Admin</h1>
       <p>Kelola data sekolah dan pastikan semuanya tersimpan aman.</p>
-      <img src="/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
+      <img src="/icon-animasi/karakter-beranda.png" alt="Karakter PAUD" class="hero-char" onerror="this.style.display='none'" />
       <div class="qa">
         <button class="qb" data-go="siswa">
-          <div class="qi" style="background:#dcfce7"><img src="/icon-siswa.png" alt="Tambah Anak" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#dcfce7"><img src="/icon-animasi/icon-siswa.png" alt="Tambah Anak" onerror="this.style.display='none'" /></div>
           <div>Tambah Anak<small>Daftarkan anak baru</small></div>
         </button>
         <button class="qb" data-go="akun">
-          <div class="qi" style="background:#dbeafe"><img src="/icon-guru.png" alt="Tambah Guru" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#dbeafe"><img src="/icon-animasi/icon-guru.png" alt="Tambah Guru" onerror="this.style.display='none'" /></div>
           <div>Tambah Akun<small>Guru / Ortu / Admin</small></div>
         </button>
         <button class="qb" id="btn-quick-backup">
-          <div class="qi" style="background:#f3e8ff"><img src="/icon-rekap.png" alt="Cadangkan Data" onerror="this.style.display='none'" /></div>
+          <div class="qi" style="background:#f3e8ff"><img src="/icon-animasi/icon-rekap.png" alt="Cadangkan Data" onerror="this.style.display='none'" /></div>
           <div>Cadangkan Data<small>Unduh Excel (.xlsx)</small></div>
         </button>
       </div>

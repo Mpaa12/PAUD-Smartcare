@@ -206,8 +206,8 @@ label {
   animation: rdmSyncSpin 2.6s linear infinite;
 }
 
-.nav-ico img[src="/icon-guru.png"],
-.qi img[src="/icon-guru.png"] {
+.nav-ico img[src="/icon-animasi/icon-guru.png"],
+.qi img[src="/icon-animasi/icon-guru.png"] {
   animation: floatGuru 2.4s ease-in-out infinite;
 }
 
@@ -890,8 +890,8 @@ th {
 @media (prefers-reduced-motion: reduce) {
   .nav-ico-emoji .nav-emoji,
   .nav-ico-emoji .nav-emoji-badge,
-  .nav-ico img[src="/icon-guru.png"],
-  .qi img[src="/icon-guru.png"],
+  .nav-ico img[src="/icon-animasi/icon-guru.png"],
+  .qi img[src="/icon-animasi/icon-guru.png"],
   .hero-deco-ceria span,
   .hero-char {
     animation: none;

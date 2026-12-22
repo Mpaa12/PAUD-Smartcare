@@ -916,8 +916,8 @@ async fn notifikasi_laporan(
     let payload = json!({
         "title": judul,
         "body": isi,
-        "icon": "/icon-laporan.png",
-        "badge": "/icon-laporan.png",
+        "icon": "/icon-animasi/icon-laporan.png",
+        "badge": "/icon-animasi/icon-laporan.png",
         "tag": format!("laporan-{}", body.anak_id),
         "url": url,
         "data": { "url": url, "anak_id": body.anak_id }
