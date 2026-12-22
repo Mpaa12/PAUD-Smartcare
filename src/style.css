@@ -347,6 +347,13 @@ label {
   object-fit: contain;
   pointer-events: none;
   z-index: 1;
+  animation: karakterFloat 3s ease-in-out infinite;
+}
+
+@keyframes karakterFloat {
+  0%,
+  100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
 }
 
 .qa {
@@ -803,7 +810,16 @@ th {
   }
 
   .hero-char {
-    display: none;
+    display: block;
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+    height: clamp(66px, 16vw, 96px);
+  }
+
+  .hero h1,
+  .hero p {
+    padding-right: clamp(72px, 19vw, 104px);
   }
 
   .qa {
@@ -864,7 +880,8 @@ th {
   .nav-ico-emoji .nav-emoji-badge,
   .nav-ico img[src="/icon-guru.png"],
   .qi img[src="/icon-guru.png"],
-  .hero-deco-ceria span {
+  .hero-deco-ceria span,
+  .hero-char {
     animation: none;
   }
 }
