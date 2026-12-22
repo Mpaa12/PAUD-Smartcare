@@ -196,6 +196,37 @@ label {
   font-style: normal;
 }
 
+/* Animasi ikon dekoratif di navigasi */
+.nav-ico-emoji .nav-emoji {
+  display: inline-flex;
+  animation: rdmExportFloat 2.2s ease-in-out infinite;
+}
+
+.nav-ico-emoji .nav-emoji-badge {
+  animation: rdmSyncSpin 2.6s linear infinite;
+}
+
+.nav-ico img[src="/icon-guru.png"],
+.qi img[src="/icon-guru.png"] {
+  animation: floatGuru 2.4s ease-in-out infinite;
+}
+
+@keyframes rdmExportFloat {
+  0%,
+  100% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(-3px) rotate(7deg); }
+}
+
+@keyframes rdmSyncSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatGuru {
+  0%,
+  100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 .sd-user {
   margin-top: auto;
   padding-top: 14px;
@@ -272,6 +303,21 @@ label {
   color: #9a3412;
   margin-bottom: 10px;
   justify-content: center;
+}
+
+.hero-deco-ceria span {
+  display: inline-block;
+  animation: heroCeria 1.8s ease-in-out infinite;
+}
+
+.hero-deco-ceria span:nth-child(2n) {
+  animation-delay: 0.18s;
+}
+
+@keyframes heroCeria {
+  0%,
+  100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
 }
 
 .hero h1 {
@@ -811,4 +857,14 @@ th {
 .hero-char {
   max-width: 100%;
   object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ico-emoji .nav-emoji,
+  .nav-ico-emoji .nav-emoji-badge,
+  .nav-ico img[src="/icon-guru.png"],
+  .qi img[src="/icon-guru.png"],
+  .hero-deco-ceria span {
+    animation: none;
+  }
 }
