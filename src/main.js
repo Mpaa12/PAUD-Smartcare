@@ -175,6 +175,7 @@ let semuaGuru = [];
 let semuaOrtuRelasi = [];
 let semuaAbsensi = [];
 let currentTab = "beranda";
+let sidebarScrollLeft = 0;
 let selectedAnakId = null;
 let selectedKelompok = "semua";
 
@@ -848,6 +849,22 @@ function renderShell(contentHtml) {
       <main class="mn">${contentHtml}</main>
     </div>
   `;
+
+  const sidebar = app.querySelector(".sd");
+  if (sidebar && window.matchMedia("(max-width: 900px)").matches) {
+    sidebar.scrollLeft = sidebarScrollLeft;
+    const activeMenu = sidebar.querySelector(".ni.on");
+    if (activeMenu) {
+      const sidebarRect = sidebar.getBoundingClientRect();
+      const activeRect = activeMenu.getBoundingClientRect();
+      if (activeRect.right > sidebarRect.right) {
+        sidebar.scrollLeft += activeRect.right - sidebarRect.right;
+      } else if (activeRect.left < sidebarRect.left) {
+        sidebar.scrollLeft -= sidebarRect.left - activeRect.left;
+      }
+      sidebarScrollLeft = sidebar.scrollLeft;
+    }
+  }
 
   app.querySelectorAll("[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -3192,6 +3209,11 @@ async function render() {
   if (!currentUser || !userRole) {
     renderLogin();
     return;
+  }
+
+  const currentSidebar = app.querySelector(".sd");
+  if (currentSidebar && window.matchMedia("(max-width: 900px)").matches) {
+    sidebarScrollLeft = currentSidebar.scrollLeft;
   }
 
   normalizeSelectedKelompok();
