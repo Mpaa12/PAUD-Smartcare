@@ -552,32 +552,32 @@ async function loadBiodataAnak(anakIds) {
 function renderLogin(pesanError = "") {
   app.innerHTML = `
     <div style="
-      position:relative; min-height:100vh; width:100%;
+      position:relative; min-height:100dvh; width:100%;
       background: url('/bg-login.jpg') center/cover no-repeat;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:20px; overflow:hidden;
+      padding:clamp(14px, 3vw, 24px); box-sizing:border-box; overflow-y:auto;
     ">
       <div style="
-        position:absolute; top:2.2%; left:49.5%; transform:translateX(-50%) rotate(-1deg);
-        width:min(380px, 55%); text-align:center; pointer-events:none;
+        width:min(380px, 100%); text-align:center; margin-bottom:10px; pointer-events:none;
       ">
         <h1 style="
-          margin:0; font-size:clamp(20px, 2.8vw, 36px); font-weight:900; color:#ffffff;
+          margin:0; font-size:clamp(22px, 5vw, 34px); font-weight:900; color:#ffffff;
           letter-spacing:0.5px; text-shadow: 0 2px 0 #8a4b12, 0 4px 10px rgba(0,0,0,0.28);
-          line-height:1.1; white-space:nowrap;
+          line-height:1.1;
         ">PAUD SmartCare</h1>
       </div>
 
       <div style="
-        width:min(380px, 92%); background:rgba(255, 255, 255, 0.94); backdrop-filter:blur(4px);
-        border:2px solid #f5d061; border-radius:26px; padding:24px 26px 22px;
+        width:min(380px, 100%); background:rgba(255, 255, 255, 0.94); backdrop-filter:blur(4px);
+        border:2px solid #f5d061; border-radius:26px; padding:clamp(18px, 4vw, 24px);
         box-shadow:0 16px 40px rgba(120, 80, 10, 0.14);
-        display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:46px;
+        display:flex; flex-direction:column; align-items:center; text-align:center;
+        box-sizing:border-box;
       ">
         <img
           src="/logo-sekolah.jpeg" alt="Logo Sekolah"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-          style="width:74px;height:74px;object-fit:contain;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.1));"
+          style="width:clamp(58px, 14vw, 74px);height:clamp(58px, 14vw, 74px);object-fit:contain;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.1));"
         />
         <div style="
           display:none; width:66px;height:66px;border-radius:18px;
@@ -586,7 +586,7 @@ function renderLogin(pesanError = "") {
           box-shadow:0 8px 18px rgba(245,158,11,0.28);
         ">🏫</div>
 
-        <h2 style="margin:6px 0 14px;font-size:22px;font-weight:900;color:#4a2508">Selamat Datang!</h2>
+        <h2 style="margin:6px 0 14px;font-size:clamp(19px, 4vw, 22px);font-weight:900;color:#4a2508">Selamat Datang!</h2>
 
         <form id="form-login" style="width:100%;display:flex;flex-direction:column;gap:12px;text-align:left">
           <label>Email <input type="email" id="login-email" required placeholder="nama@paud.com" style="border-color:#f5d061" /></label>
