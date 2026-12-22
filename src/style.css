@@ -812,14 +812,26 @@ th {
   .hero-char {
     display: block;
     top: 10px;
-    right: 10px;
+    right: 8px;
     bottom: auto;
-    height: clamp(66px, 16vw, 96px);
+    height: clamp(58px, 18vw, 76px);
+    max-height: 76px;
+  }
+
+  .hero-deco {
+    justify-content: flex-start;
+    max-width: calc(100% - clamp(64px, 19vw, 80px));
+    gap: clamp(4px, 1.4vw, 8px);
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  .hero-deco-ceria span {
+    white-space: nowrap;
   }
 
   .hero h1,
   .hero p {
-    padding-right: clamp(72px, 19vw, 104px);
+    padding-right: clamp(64px, 19vw, 80px);
   }
 
   .qa {
