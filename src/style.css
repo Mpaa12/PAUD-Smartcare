@@ -897,3 +897,24 @@ th {
     animation: none;
   }
 }
+
+/* Login HP: tampilkan seluruh ilustrasi lanskap tanpa crop atau distorsi. */
+@media (max-width: 520px) {
+  #app > div[style*="bg-login.jpg"] {
+    justify-content: flex-start !important;
+    padding: 0 14px 24px !important;
+    background-color: #fffdf5 !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-size: 100vw auto !important;
+  }
+
+  #app > div[style*="bg-login.jpg"] > div:first-child {
+    margin-top: clamp(14px, 5vw, 22px) !important;
+    margin-bottom: 0 !important;
+  }
+
+  #app > div[style*="bg-login.jpg"] > div:nth-child(2) {
+    margin-top: calc(66.67vw - clamp(14px, 5vw, 22px) - 10px) !important;
+  }
+}
