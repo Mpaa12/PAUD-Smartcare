@@ -552,24 +552,23 @@ async function loadBiodataAnak(anakIds) {
 // --- FUNGSI: renderLogin ---
 function renderLogin(pesanError = "") {
   app.innerHTML = `
-    <div style="
-      position:relative; min-height:100dvh; width:100%;
-      background: url('/icon-animasi/bg-login.jpg') center/cover no-repeat;
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:clamp(14px, 3vw, 24px); box-sizing:border-box; overflow-y:auto;
-    ">
-      <div style="
-        width:min(380px, 100%); text-align:center; margin-bottom:10px; pointer-events:none;
-      ">
-        <h1 style="
-          margin:0; font-size:clamp(22px, 5vw, 34px); font-weight:900; color:#ffffff;
-          letter-spacing:0.5px; text-shadow: 0 2px 0 #8a4b12, 0 4px 10px rgba(0,0,0,0.28);
-          line-height:1.1;
-        ">PAUD SmartCare</h1>
-      </div>
+    <div class="login-scene">
+      <img class="login-background" src="/icon-animasi/latar.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-sun" src="/icon-animasi/matahari.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-cloud" src="/icon-animasi/awan.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-mosque" src="/icon-animasi/masjid.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-moon" src="/icon-animasi/bulan.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-star" src="/icon-animasi/bintang.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-board" src="/icon-animasi/papan_nama.png" alt="" aria-hidden="true" />
 
-      <div style="
-        width:min(380px, 100%); background:rgba(255, 255, 255, 0.94); backdrop-filter:blur(4px);
+      <h1 class="login-brand" style="
+        margin:0; font-size:clamp(22px, 5vw, 34px); font-weight:900; color:#ffffff;
+        letter-spacing:0.5px; text-shadow: 0 2px 0 #8a4b12, 0 4px 10px rgba(0,0,0,0.28);
+        line-height:1.1;
+      ">PAUD SmartCare</h1>
+
+      <div class="login-card" style="
+        background:rgba(255, 255, 255, 0.94); backdrop-filter:blur(4px);
         border:2px solid #f5d061; border-radius:26px; padding:clamp(18px, 4vw, 24px);
         box-shadow:0 16px 40px rgba(120, 80, 10, 0.14);
         display:flex; flex-direction:column; align-items:center; text-align:center;
@@ -605,6 +604,11 @@ function renderLogin(pesanError = "") {
         <div id="login-err" style="color:#c62828;font-weight:700;margin-top:10px;font-size:13px"></div>
         <div style="margin-top:10px;font-size:12px;color:#7c6f64">Lupa password? Hubungi admin sekolah</div>
       </div>
+
+      <img class="login-decor login-boy" src="/icon-animasi/anak_laki.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-girl" src="/icon-animasi/anak_perempuan.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-plant" src="/icon-animasi/tanaman.png" alt="" aria-hidden="true" />
+      <img class="login-decor login-pen" src="/icon-animasi/pena_tinta.png" alt="" aria-hidden="true" />
     </div>
   `;
 

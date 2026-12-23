@@ -898,23 +898,196 @@ th {
   }
 }
 
-/* Login HP: tampilkan seluruh ilustrasi lanskap tanpa crop atau distorsi. */
-@media (max-width: 520px) {
-  #app > div[style*="bg-login.jpg"] {
-    justify-content: flex-start !important;
-    padding: 0 14px 24px !important;
-    background-color: #fffdf5 !important;
-    background-position: center top !important;
-    background-repeat: no-repeat !important;
-    background-size: 100vw auto !important;
+/* Login scene: aturan ini hanya dipakai oleh renderLogin(). */
+.login-scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.login-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100dvh;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.login-decor {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.login-sun {
+  top: 10px;
+  left: clamp(10px, 3vw, 42px);
+  width: 170px;
+}
+
+.login-cloud {
+  top: 52px;
+  left: calc(clamp(10px, 3vw, 42px) + 145px);
+  width: 170px;
+}
+
+.login-mosque {
+  top: 10px;
+  right: clamp(10px, 2.5vw, 36px);
+  width: 170px;
+}
+
+.login-moon {
+  top: 12px;
+  right: calc(clamp(10px, 2.5vw, 36px) + 178px);
+  width: 70px;
+}
+
+.login-star {
+  top: 84px;
+  right: calc(clamp(10px, 2.5vw, 36px) + 242px);
+  width: 50px;
+}
+
+.login-board {
+  top: 0;
+  left: 50%;
+  width: 500px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.login-brand {
+  position: absolute;
+  z-index: 3;
+  top: 110px;
+  left: 50%;
+  width: min(440px, 80vw);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.login-card {
+  position: relative;
+  z-index: 4;
+  width: 370px;
+  max-width: calc(100vw - 28px);
+  margin-top: 205px;
+  box-sizing: border-box;
+}
+
+.login-boy,
+.login-girl {
+  bottom: 0;
+  width: clamp(170px, calc(50vw - 185px), 290px);
+  z-index: 2;
+}
+
+.login-boy {
+  left: 0;
+}
+
+.login-girl {
+  right: 0;
+}
+
+.login-plant {
+  bottom: 0;
+  left: calc(50% + 190px);
+  width: 110px;
+}
+
+.login-pen {
+  bottom: 0;
+  left: calc(50% + 292px);
+  width: 100px;
+}
+
+@media (min-width: 768px) and (max-width: 1300px) {
+  .login-scene {
+    padding-bottom: 140px;
   }
 
-  #app > div[style*="bg-login.jpg"] > div:first-child {
-    margin-top: clamp(14px, 5vw, 22px) !important;
-    margin-bottom: 0 !important;
+  .login-plant {
+    left: calc(50% - 80px);
+    width: 80px;
   }
 
-  #app > div[style*="bg-login.jpg"] > div:nth-child(2) {
-    margin-top: calc(66.67vw - clamp(14px, 5vw, 22px) - 10px) !important;
+  .login-pen {
+    left: 50%;
+    width: 75px;
+  }
+}
+
+@media (max-width: 767px) {
+  .login-scene {
+    padding: 0 0 calc(45.5vw + 18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .login-sun {
+    top: 8px;
+    left: 2vw;
+    width: 65px;
+  }
+
+  .login-mosque {
+    top: 8px;
+    right: 2vw;
+    width: 66px;
+  }
+
+  .login-cloud,
+  .login-moon,
+  .login-star,
+  .login-pen {
+    display: none;
+  }
+
+  .login-board {
+    top: 48px;
+    width: 92vw;
+  }
+
+  .login-brand {
+    top: calc(48px + 20.24vw);
+    width: 84vw;
+    font-size: clamp(18px, 5.2vw, 24px) !important;
+  }
+
+  .login-card {
+    width: 87vw;
+    max-width: 370px;
+    margin-top: calc(48px + 36.8vw + 14px);
+  }
+
+  .login-boy,
+  .login-girl {
+    width: 35vw;
+    max-width: 160px;
+  }
+
+  .login-plant {
+    left: 50%;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    width: 76px;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-decor {
+    animation: none;
   }
 }
