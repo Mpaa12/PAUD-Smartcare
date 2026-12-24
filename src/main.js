@@ -196,6 +196,7 @@ let realtimeRenderTimer = null;
 let skorDipilih = {};
 let protaYearName = "2026/2027";
 let protaWeekId = null;
+let protaRentang = null;
 
 // --- FUNGSI: resetSkorDipilih ---
 function resetSkorDipilih() {
@@ -554,6 +555,22 @@ function tambahHariIso(isoDate, hari) {
 
 function labelMingguSeninJumat(seninISO) {
   return `${fmtTanggalPendek(seninISO)} - ${fmtTanggalPendek(tambahHariIso(seninISO, 4))}`;
+}
+
+async function loadProtaRentang() {
+  if (protaRentang) return protaRentang;
+  const { data, error } = await supabase
+    .from("prota_mingguan")
+    .select("minggu_mulai")
+    .order("minggu_mulai", { ascending: true });
+  if (error || !data?.length) return null;
+  const mulai = data[0].minggu_mulai;
+  protaRentang = {
+    mulai,
+    selesai: tambahHariIso(data[data.length - 1].minggu_mulai, 4),
+    tahunAjaran: `${Number(mulai.slice(0, 4))}/${Number(mulai.slice(0, 4)) + 1}`,
+  };
+  return protaRentang;
 }
 
 // --- FUNGSI: loadSemuaPenilaian ---
@@ -2804,8 +2821,13 @@ function viewSiswa() {
 }
 
 // --- FUNGSI: renderCalendarPopupHtml ---
-function renderCalendarPopupHtml(liburMap) {
+function renderCalendarPopupHtml(liburMap, batas = null) {
   const rentang = getRentangMinggu(selectedTanggal);
+  const bisaPilih = (iso) =>
+    !batas || (iso >= batas.mulai && iso <= batas.selesai);
+  const hariIni = toISO(new Date());
+  const todayLabel =
+    batas && !bisaPilih(hariIni) ? "Awal Tahun Ajaran" : "Hari Ini";
   const firstDay = new Date(calViewYear, calViewMonth, 1);
   const startOffset = firstDay.getDay();
   const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
@@ -2832,7 +2854,7 @@ function renderCalendarPopupHtml(liburMap) {
         <button type="button" class="cal-nav" id="cal-prev">&lsaquo;</button>
         <div class="cal-month-year">
           <select id="cal-month">${NAMA_BULAN.map((nama, idx) => `<option value="${idx}" ${idx === calViewMonth ? "selected" : ""}>${nama}</option>`).join("")}</select>
-          <input type="number" id="cal-year" value="${calViewYear}" min="2020" max="2035" />
+          <input type="number" id="cal-year" value="${calViewYear}" min="${batas ? Number(batas.mulai.slice(0, 4)) : 2020}" max="${batas ? Number(batas.selesai.slice(0, 4)) : 2035}" />
         </div>
         <button type="button" class="cal-nav" id="cal-next">&rsaquo;</button>
       </div>
@@ -2847,16 +2869,19 @@ function renderCalendarPopupHtml(liburMap) {
               liburMap[c.iso] ? "holiday" : "",
               c.iso >= rentang.senin && c.iso <= rentang.jumat ? "in-week" : "",
               c.iso === selectedTanggal ? "selected" : "",
+              bisaPilih(c.iso) ? "" : "out-of-range",
             ]
               .filter(Boolean)
               .join(" ");
-            return `<button type="button" class="${cls}" data-pick-date="${c.iso}" title="${liburMap[c.iso] || fmtTanggal(c.iso)}">${c.date.getDate()}</button>`;
+            return bisaPilih(c.iso)
+              ? `<button type="button" class="${cls}" data-pick-date="${c.iso}" title="${liburMap[c.iso] || fmtTanggal(c.iso)}">${c.date.getDate()}</button>`
+              : `<span class="${cls}" title="Di luar tahun ajaran PROTA">${c.date.getDate()}</span>`;
           })
           .join("")}
       </div>
       <div class="cal-footer">
-        <span class="mu">Minggu: <b>${fmtTanggalPendek(rentang.senin)}</b> – <b>${fmtTanggalPendek(rentang.jumat)}</b></span>
-        <button type="button" class="cal-today-btn" id="cal-today">Hari Ini</button>
+        <span class="mu">${batas ? `TA <b>${escapeAttr(batas.tahunAjaran)}</b> · ` : ""}Minggu: <b>${fmtTanggalPendek(rentang.senin)}</b> – <b>${fmtTanggalPendek(rentang.jumat)}</b></span>
+        <button type="button" class="cal-today-btn" id="cal-today">${todayLabel}</button>
       </div>
     </div>
   `;
@@ -2876,6 +2901,12 @@ async function viewPenilaian() {
   const anak =
     daftarAnak.find((a) => String(a.id) === String(selectedAnakId)) || null;
   const bisaNilai = bolehNilaiAnak(anak);
+  const batas = await loadProtaRentang().catch(() => null);
+  if (batas && (selectedTanggal < batas.mulai || selectedTanggal > batas.selesai)) {
+    selectedTanggal = batas.mulai;
+    calViewYear = Number(batas.mulai.slice(0, 4));
+    calViewMonth = Number(batas.mulai.slice(5, 7)) - 1;
+  }
   const rentang = getRentangMinggu(selectedTanggal);
   const [riwayat, liburMap, plan] = await Promise.all([
     anak ? loadPenilaian(anak.id) : Promise.resolve([]),
@@ -2901,12 +2932,17 @@ async function viewPenilaian() {
             ? `<label style="min-width:290px">Pilih Tanggal / Minggu (Senin - Jumat)
           <div class="cal-wrap">
             <button type="button" class="cal-trigger" id="cal-trigger"><span>${fmtTanggal(rentang.senin)} - ${fmtTanggal(rentang.jumat)}</span><span>📅</span></button>
-            ${calOpen ? renderCalendarPopupHtml(liburMap) : ""}
+            ${calOpen ? renderCalendarPopupHtml(liburMap, batas) : ""}
           </div>
         </label>`
             : ""
         }
       </div>
+      ${
+        bisaNilai && batas
+          ? `<div class="mu" style="margin-top:8px">Tahun ajaran <b>${escapeAttr(batas.tahunAjaran)}</b> · tanggal penilaian hanya tersedia ${fmtTanggal(batas.mulai)} – ${fmtTanggal(batas.selesai)}.</div>`
+          : ""
+      }
       <div class="prota-tema">Tema: ${escapeAttr(plan?.tema || "Belum diatur")} · Subtema: ${escapeAttr(plan?.subtema || "Belum diatur")}</div>
       ${plan?.libur ? `<div class="prota-libur">Minggu ini ditandai libur dan tidak dapat dinilai.</div>` : ""}
       ${!daftarAnak.length ? `<p class="nt" style="margin-top:14px">Belum ada data anak yang dapat ditampilkan untuk akun ini.</p>` : ""}
@@ -3401,6 +3437,7 @@ async function render() {
       else {
         protaYearName = data;
         protaWeekId = null;
+        protaRentang = null;
         toast("PROTA disalin ke " + data);
       }
       render();
@@ -4095,9 +4132,14 @@ async function render() {
     });
     calPopup.querySelector("#cal-today")?.addEventListener("click", () => {
       const now = new Date();
-      selectedTanggal = toISO(now);
-      calViewYear = now.getFullYear();
-      calViewMonth = now.getMonth();
+      let pilih = toISO(now);
+      if (protaRentang && (pilih < protaRentang.mulai || pilih > protaRentang.selesai)) {
+        pilih = protaRentang.mulai;
+      }
+      selectedTanggal = pilih;
+      const d = new Date(pilih + "T00:00:00");
+      calViewYear = d.getFullYear();
+      calViewMonth = d.getMonth();
       calOpen = false;
       render();
     });

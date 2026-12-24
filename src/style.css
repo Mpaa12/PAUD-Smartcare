@@ -673,6 +673,12 @@ th {
   color: #fff;
 }
 
+.cal-day.out-of-range {
+  opacity: 0.3;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
 .cal-footer {
   display: flex;
   align-items: center;
