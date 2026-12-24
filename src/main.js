@@ -194,6 +194,8 @@ let notifikasiAktif = false;
 let realtimeChannel = null;
 let realtimeRenderTimer = null;
 let skorDipilih = {};
+let protaYearName = "2026/2027";
+let protaWeekId = null;
 
 // --- FUNGSI: resetSkorDipilih ---
 function resetSkorDipilih() {
@@ -524,6 +526,36 @@ async function loadPenilaian(anakId) {
   return data || [];
 }
 
+// --- FUNGSI: loadProtaMingguan ---
+const PROTA_ELEMEN_BY_ASPEK = { 1: "A", 2: "J", 3: "L" };
+
+async function loadProtaMingguan(mingguMulai) {
+  const { data, error } = await supabase
+    .from("prota_mingguan")
+    .select("id, minggu_mulai, bulan, tema, subtema, libur, prota_tp(id, elemen, urutan, teks)")
+    .eq("minggu_mulai", mingguMulai)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+function tpUntukAspek(plan, aspekId) {
+  const elemen = PROTA_ELEMEN_BY_ASPEK[aspekId];
+  return (plan?.prota_tp || [])
+    .filter((tp) => tp.elemen === elemen)
+    .sort((a, b) => a.urutan - b.urutan);
+}
+
+function tambahHariIso(isoDate, hari) {
+  const d = new Date(isoDate + "T00:00:00");
+  d.setDate(d.getDate() + hari);
+  return toISO(d);
+}
+
+function labelMingguSeninJumat(seninISO) {
+  return `${fmtTanggalPendek(seninISO)} - ${fmtTanggalPendek(tambahHariIso(seninISO, 4))}`;
+}
+
 // --- FUNGSI: loadSemuaPenilaian ---
 async function loadSemuaPenilaian() {
   const { data } = await supabase
@@ -734,6 +766,7 @@ function getMenuByRole() {
         bg: "#f3e8ff",
         label: "Backup Data",
       },
+      { id: "prota", emoji: "📅", bg: "#fef3c7", label: "PROTA & Kalender" },
       {
         id: "rdm",
         emoji: "📤",
@@ -770,6 +803,7 @@ function getMenuByRole() {
       bg: "#fce7f3",
       label: "Laporan",
     },
+    { id: "prota", emoji: "📅", bg: "#fef3c7", label: "PROTA & Kalender" },
     {
       id: "rdm",
       emoji: "📤",
@@ -2842,11 +2876,16 @@ async function viewPenilaian() {
   const anak =
     daftarAnak.find((a) => String(a.id) === String(selectedAnakId)) || null;
   const bisaNilai = bolehNilaiAnak(anak);
-  const [riwayat, liburMap] = await Promise.all([
+  const rentang = getRentangMinggu(selectedTanggal);
+  const [riwayat, liburMap, plan] = await Promise.all([
     anak ? loadPenilaian(anak.id) : Promise.resolve([]),
     fetchLiburTahun(calViewYear),
+    loadProtaMingguan(rentang.senin).catch((err) => {
+      console.error("Gagal memuat PROTA mingguan", err);
+      return null;
+    }),
   ]);
-  const rentang = getRentangMinggu(selectedTanggal);
+  const bisaIsi = bisaNilai && plan && !plan.libur;
 
   return `
     <div class="top">
@@ -2868,17 +2907,21 @@ async function viewPenilaian() {
             : ""
         }
       </div>
+      <div class="prota-tema">Tema: ${escapeAttr(plan?.tema || "Belum diatur")} · Subtema: ${escapeAttr(plan?.subtema || "Belum diatur")}</div>
+      ${plan?.libur ? `<div class="prota-libur">Minggu ini ditandai libur dan tidak dapat dinilai.</div>` : ""}
       ${!daftarAnak.length ? `<p class="nt" style="margin-top:14px">Belum ada data anak yang dapat ditampilkan untuk akun ini.</p>` : ""}
       ${
-        bisaNilai
+        bisaIsi
           ? `
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
           ${state.aspek
             .map((a) => {
               const aktifVal = skorDipilih[a.id] ?? 3;
+              const tpList = tpUntukAspek(plan, a.id);
               return `
             <div style="border:2px solid var(--ln);border-radius:18px;padding:14px">
               <div style="font-weight:800;margin-bottom:10px">${a.nama}</div>
+              <div class="prota-tp-acuan">${tpList.length ? tpList.map((tp, i) => `<div><b>TP ${i + 1}:</b> ${escapeAttr(tp.teks)}</div>`).join("") : `<div>TP belum diatur untuk minggu ini.</div>`}</div>
               <div class="tp">${SKALA.map((s) => `<button type="button" class="rc ${s.v === aktifVal ? "on" : ""}" data-a="${a.id}:${s.v}">${s.kode} - ${s.label}</button>`).join("")}</div>
             </div>
           `;
@@ -2888,6 +2931,8 @@ async function viewPenilaian() {
           <div class="ra"><button class="bt" id="btn-simpan-nilai">Simpan Penilaian</button></div>
         </div>
       `
+          : bisaNilai
+          ? `<p class="nt" style="margin-top:14px">${plan?.libur ? "Minggu ini ditandai libur pada PROTA dan tidak dapat dinilai." : "Jadwal PROTA untuk minggu ini belum tersedia."}</p>`
           : `<p class="nt" style="margin-top:14px">Anda hanya bisa <b>melihat</b> riwayat perkembangan untuk siswa di luar kelas ampu Anda.</p>`
       }
     </div>
@@ -2924,6 +2969,77 @@ async function viewPenilaian() {
       `
       }
     </div>
+  `;
+}
+
+// --- FUNGSI: viewProta ---
+async function viewProta() {
+  const { data: years, error: yearsError } = await supabase
+    .from("prota_tahun_ajaran")
+    .select("id,nama")
+    .order("nama");
+  if (yearsError)
+    return `<div class="cd">Gagal memuat PROTA: ${escapeAttr(yearsError.message)}</div>`;
+  const year = (years || []).find((y) => y.nama === protaYearName) || years?.[0];
+  if (!year) return `<div class="cd">Belum ada tahun ajaran.</div>`;
+  protaYearName = year.nama;
+  const { data: weeks, error } = await supabase
+    .from("prota_mingguan")
+    .select("id,minggu_mulai,bulan,tema,subtema,libur,prota_tp(id,elemen,urutan,teks)")
+    .eq("tahun_ajaran_id", year.id)
+    .order("minggu_mulai");
+  if (error)
+    return `<div class="cd">Gagal memuat kalender: ${escapeAttr(error.message)}</div>`;
+  const active = weeks.find((w) => w.id === protaWeekId) || weeks[0];
+  protaWeekId = active?.id || null;
+  const canEdit = userRole === "admin";
+  return `
+    <div class="top">
+      <div><h2>PROTA &amp; Kalender</h2><div class="mu">Program berlaku untuk semua kelompok · Tahun ajaran Juli–Juni</div></div>
+    </div>
+    <section class="cd prota-admin">
+      <div class="prota-toolbar">
+        <label>Pilih tahun ajaran
+          <select id="prota-year">${(years || []).map((y) => `<option value="${escapeAttr(y.nama)}" ${y.id === year.id ? "selected" : ""}>${escapeAttr(y.nama)}</option>`).join("")}</select>
+        </label>
+        ${canEdit ? `<button class="bs" id="prota-copy">Salin ke tahun ajaran berikutnya</button>` : ""}
+      </div>
+      <div class="prota-toolbar">
+        <label>Pilih minggu Senin-Jumat
+          <select id="prota-week">${(weeks || []).map((w) => `<option value="${w.id}" ${w.id === active?.id ? "selected" : ""}>${labelMingguSeninJumat(w.minggu_mulai)} · ${escapeAttr(w.bulan)} · ${escapeAttr(w.tema)}${w.libur ? " (Libur)" : ""}</option>`).join("")}</select>
+        </label>
+      </div>
+      ${
+        !active
+          ? `<p class="nt">Belum ada daftar minggu untuk tahun ajaran ini. Gunakan tombol "Salin ke tahun ajaran berikutnya" dari tahun sebelumnya untuk membuat kalender otomatis.</p>`
+          : canEdit
+          ? `<form id="prota-edit" data-week="${active.id}">
+              <div class="prota-fields">
+                <label>Bulan<input name="bulan" value="${escapeAttr(active.bulan)}" required></label>
+                <label>Tema<input name="tema" value="${escapeAttr(active.tema)}" required></label>
+                <label>Subtema<input name="subtema" value="${escapeAttr(active.subtema)}" required></label>
+                <label class="prota-holiday"><input name="libur" type="checkbox" ${active.libur ? "checked" : ""}> Tandai minggu libur</label>
+              </div>
+              <div class="prota-tp-edit">
+                ${["Nilai Agama dan Budi Pekerti", "Jati Diri", "Dasar Literasi dan STEAM"]
+                  .map((namaElemen, idx) => {
+                    const elemen = ["A", "J", "L"][idx];
+                    return `<fieldset><legend>${namaElemen}</legend>${[1, 2].map((n) => {
+                      const tp = (active.prota_tp || []).find((x) => x.elemen === elemen && x.urutan === n);
+                      return `<label>TP ${n}<textarea data-prota-tp="${tp?.id || ""}" data-elemen="${elemen}" data-urutan="${n}" rows="2">${escapeAttr(tp?.teks || "")}</textarea></label>`;
+                    }).join("")}</fieldset>`;
+                  })
+                  .join("")}
+              </div>
+              <button class="bt" type="submit">Simpan minggu</button>
+            </form>`
+          : `<div class="prota-view">
+              <b>${labelMingguSeninJumat(active.minggu_mulai)} · ${escapeAttr(active.bulan)} · ${escapeAttr(active.tema)} · ${escapeAttr(active.subtema)}${active.libur ? " · LIBUR" : ""}</b>
+              <ul>${(active.prota_tp || []).sort((a, b) => a.elemen.localeCompare(b.elemen) || a.urutan - b.urutan).map((tp) => `<li><b>${tp.elemen}${tp.urutan}:</b> ${escapeAttr(tp.teks)}</li>`).join("")}</ul>
+            </div>`
+      }
+    </section>
+    <p class="mu">Guru dapat melihat kalender dan hanya menilai siswa pada kelompok yang diampu.</p>
   `;
 }
 
@@ -3254,6 +3370,7 @@ async function render() {
   else if (currentTab === "data_ortu") html = viewDataOrtu();
   else if (currentTab === "akun") html = viewAkunPengguna();
   else if (currentTab === "backup") html = viewBackupData();
+  else if (currentTab === "prota") html = await viewProta();
   else if (currentTab === "ubah_sandi") html = viewUbahSandi();
   else if (currentTab === "rdm")
     html = await viewRdmPortal({ userRole, kelasDiampuIds });
@@ -3262,6 +3379,68 @@ async function render() {
 
   if (currentTab === "rdm") {
     bindRdmPortal(app, { render });
+  }
+
+  if (currentTab === "prota") {
+    app.querySelector("#prota-year")?.addEventListener("change", (e) => {
+      protaYearName = e.target.value;
+      protaWeekId = null;
+      render();
+    });
+    app.querySelector("#prota-week")?.addEventListener("change", (e) => {
+      protaWeekId = e.target.value;
+      render();
+    });
+    app.querySelector("#prota-copy")?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      const { data, error } = await supabase.rpc(
+        "prota_salin_tahun_berikutnya",
+        { p_tahun: protaYearName },
+      );
+      if (error) toast("Gagal menyalin PROTA: " + error.message);
+      else {
+        protaYearName = data;
+        protaWeekId = null;
+        toast("PROTA disalin ke " + data);
+      }
+      render();
+    });
+    app.querySelector("#prota-edit")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const { error } = await supabase
+        .from("prota_mingguan")
+        .update({
+          bulan: form.elements.bulan.value.trim(),
+          tema: form.elements.tema.value.trim(),
+          subtema: form.elements.subtema.value.trim(),
+          libur: form.elements.libur.checked,
+        })
+        .eq("id", form.dataset.week);
+      if (error) {
+        toast("Gagal menyimpan minggu: " + error.message);
+        return;
+      }
+      for (const field of form.querySelectorAll("[data-prota-tp]")) {
+        const { error: tpError } = field.dataset.protaTp
+          ? await supabase
+              .from("prota_tp")
+              .update({ teks: field.value.trim() })
+              .eq("id", field.dataset.protaTp)
+          : await supabase.from("prota_tp").insert({
+              minggu_id: form.dataset.week,
+              elemen: field.dataset.elemen,
+              urutan: Number(field.dataset.urutan),
+              teks: field.value.trim(),
+            });
+        if (tpError) {
+          toast("Gagal menyimpan TP: " + tpError.message);
+          return;
+        }
+      }
+      toast("PROTA minggu berhasil disimpan.");
+      render();
+    });
   }
 
   if (currentTab === "ubah_sandi") {
@@ -3959,6 +4138,36 @@ async function render() {
       btnSimpan.disabled = true;
       btnSimpan.textContent = "Menyimpan...";
 
+      const plan = await loadProtaMingguan(mingguMulai).catch(() => null);
+      if (!plan || plan.libur) {
+        toast(plan?.libur ? "Minggu libur tidak dapat dinilai." : "Jadwal PROTA untuk minggu ini belum tersedia.");
+        btnSimpan.disabled = false;
+        btnSimpan.textContent = "Simpan Penilaian";
+        return;
+      }
+      const snapshotTp = state.aspek.map((a) => ({
+        aspek_id: a.id,
+        nama: a.nama,
+        daftar_tp: tpUntukAspek(plan, a.id).map((tp) => tp.teks),
+      }));
+      const simpanHeader = async (isi, jalankan) => {
+        let hasil = await jalankan(isi);
+        if (
+          hasil.error &&
+          /column .*(tema|subtema|tp_snapshot).*does not exist/i.test(
+            hasil.error.message,
+          )
+        ) {
+          const { tema, subtema, tp_snapshot, ...minimal } = isi;
+          hasil = await jalankan(minimal);
+          if (!hasil.error)
+            console.warn(
+              "Kolom snapshot PROTA belum tersedia; nilai aspek tetap tersimpan.",
+            );
+        }
+        return hasil;
+      };
+
       const { data: existing, error: errCek } = await supabase
         .from("penilaian")
         .select("id")
@@ -3980,13 +4189,17 @@ async function render() {
         isUpdate = true;
         penilaianId = existing.id;
 
-        const { error: errUpd } = await supabase
-          .from("penilaian")
-          .update({
+        const { error: errUpd } = await simpanHeader(
+          {
             guru_id: currentUser.id,
             catatan_guru: catatanGuru,
-          })
-          .eq("id", penilaianId);
+            tema: plan.tema,
+            subtema: plan.subtema,
+            tp_snapshot: snapshotTp,
+          },
+          (isi) =>
+            supabase.from("penilaian").update(isi).eq("id", penilaianId),
+        );
 
         if (errUpd) {
           toast("Gagal memperbarui penilaian: " + errUpd.message);
@@ -4007,16 +4220,19 @@ async function render() {
           return;
         }
       } else {
-        const { data: header, error: err1 } = await supabase
-          .from("penilaian")
-          .insert({
+        const { data: header, error: err1 } = await simpanHeader(
+          {
             anak_id: selectedAnakId,
             guru_id: currentUser.id,
             minggu_mulai: mingguMulai,
             catatan_guru: catatanGuru,
-          })
-          .select("id")
-          .single();
+            tema: plan.tema,
+            subtema: plan.subtema,
+            tp_snapshot: snapshotTp,
+          },
+          (isi) =>
+            supabase.from("penilaian").insert(isi).select("id").single(),
+        );
 
         if (err1) {
           toast("Gagal menyimpan: " + err1.message);

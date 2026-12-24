@@ -178,10 +178,13 @@ supabase/migrations/20261221000000_rdm_sync.sql
 supabase/migrations/20261222000000_rdm_backend_grants.sql
 supabase/migrations/20261222010000_notifikasi_push.sql
 supabase/migrations/20261222020000_realtime_publication.sql
+supabase/migrations/20261223000000_penilaian_mingguan_prota.sql
 supabase/seed/rdm_dummy_1_semester.sql
 ```
 
 > Seed hanya untuk data dummy/RPL. Kalau sudah ada data asli, **jangan jalankan seed**.
+>
+> Migrasi `20261223000000_penilaian_mingguan_prota.sql` **hanya menambah** tabel PROTA (tema, subtema, TP untuk semua kelompok), kolom snapshot `tema`, `subtema`, `tp_snapshot` pada `penilaian`, dan memastikan agregat RDM menghitung nilai aspek. Data `penilaian` / `penilaian_aspek` lama tetap utuh.
 
 ---
 
