@@ -184,6 +184,9 @@ let tanggalAbsen = toISO(new Date());
 let calViewYear = new Date().getFullYear();
 let calViewMonth = new Date().getMonth();
 let calOpen = false;
+let calMode = "penilaian";
+let protaWeeksBySenin = new Map();
+let protaSelectedSenin = null;
 
 let laporanMode = "mingguan";
 let laporanAnakId = null;
@@ -1225,7 +1228,7 @@ function viewBerandaAdmin() {
 // 7. ABSENSI (KHUSUS GURU), ADMIN, ORTU & BACKUP EXCEL
 // ==========================================================================
 // --- FUNGSI: viewAbsensi ---
-function viewAbsensi() {
+async function viewAbsensi() {
   normalizeSelectedKelompok();
   const sourceAnak = userRole === "guru" ? getAnakTerfilterRole() : state.anak;
   const baseAnak = sourceAnak.filter((a) =>
@@ -1259,7 +1262,19 @@ function viewAbsensi() {
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input type="date" id="absen-tanggal" value="${tanggalAbsen}" style="padding:8px 12px;border-radius:12px;border:2px solid var(--ln);font-weight:700" />
+        <div class="cal-wrap" style="min-width:210px">
+          <button type="button" class="cal-trigger" id="cal-trigger"><span>📅 ${fmtTanggal(tanggalAbsen)}</span><span>▾</span></button>
+          ${
+            calOpen
+              ? ((calMode = "absensi"),
+                renderCalendarPopupHtml(await fetchLiburTahun(calViewYear), null, {
+                  selected: tanggalAbsen,
+                  rentang: getRentangMinggu(tanggalAbsen),
+                  footerLabel: `Tanggal: <b>${fmtTanggalPendek(tanggalAbsen)}</b>`,
+                }))
+              : ""
+          }
+        </div>
         <div class="tp">
           ${renderKelompokFilterButtons()}
         </div>
@@ -2837,13 +2852,19 @@ function viewSiswa() {
 }
 
 // --- FUNGSI: renderCalendarPopupHtml ---
-function renderCalendarPopupHtml(liburMap, batas = null) {
-  const rentang = getRentangMinggu(selectedTanggal);
+function renderCalendarPopupHtml(liburMap, batas = null, opsi = {}) {
+  const rentang = opsi.rentang || getRentangMinggu(selectedTanggal);
+  const tanggalDipilih = opsi.selected || selectedTanggal;
   const bisaPilih = (iso) =>
-    !batas || (iso >= batas.mulai && iso <= batas.selesai);
+    (!batas || (iso >= batas.mulai && iso <= batas.selesai)) &&
+    (!opsi.validWeeks || opsi.validWeeks.has(keSenin(iso)));
   const hariIni = toISO(new Date());
   const todayLabel =
-    batas && !bisaPilih(hariIni) ? "Awal Tahun Ajaran" : "Hari Ini";
+    calMode === "prota"
+      ? "Minggu Ini"
+      : batas && !bisaPilih(hariIni)
+        ? "Awal Tahun Ajaran"
+        : "Hari Ini";
   const firstDay = new Date(calViewYear, calViewMonth, 1);
   const startOffset = firstDay.getDay();
   const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
@@ -2884,7 +2905,7 @@ function renderCalendarPopupHtml(liburMap, batas = null) {
               c.date.getDay() === 0 ? "sunday" : "",
               liburMap[c.iso] ? "holiday" : "",
               c.iso >= rentang.senin && c.iso <= rentang.jumat ? "in-week" : "",
-              c.iso === selectedTanggal ? "selected" : "",
+              c.iso === tanggalDipilih ? "selected" : "",
               bisaPilih(c.iso) ? "" : "out-of-range",
             ]
               .filter(Boolean)
@@ -2896,7 +2917,7 @@ function renderCalendarPopupHtml(liburMap, batas = null) {
           .join("")}
       </div>
       <div class="cal-footer">
-        <span class="mu">${batas ? `TA <b>${escapeAttr(batas.tahunAjaran)}</b> · ` : ""}Minggu: <b>${fmtTanggalPendek(rentang.senin)}</b> – <b>${fmtTanggalPendek(rentang.jumat)}</b></span>
+        <span class="mu">${batas ? `TA <b>${escapeAttr(batas.tahunAjaran)}</b> · ` : ""}${opsi.footerLabel || `Minggu: <b>${fmtTanggalPendek(rentang.senin)}</b> – <b>${fmtTanggalPendek(rentang.jumat)}</b>`}</span>
         <button type="button" class="cal-today-btn" id="cal-today">${todayLabel}</button>
       </div>
     </div>
@@ -2948,7 +2969,7 @@ async function viewPenilaian() {
             ? `<label style="min-width:290px">Pilih Tanggal / Minggu (Senin - Jumat)
           <div class="cal-wrap">
             <button type="button" class="cal-trigger" id="cal-trigger"><span>${fmtTanggal(rentang.senin)} - ${fmtTanggal(rentang.jumat)}</span><span>📅</span></button>
-            ${calOpen ? renderCalendarPopupHtml(liburMap, batas) : ""}
+            ${calOpen ? ((calMode = "penilaian"), renderCalendarPopupHtml(liburMap, batas)) : ""}
           </div>
         </label>`
             : ""
@@ -3044,6 +3065,8 @@ async function viewProta() {
     return `<div class="cd">Gagal memuat kalender: ${escapeAttr(error.message)}</div>`;
   const active = weeks.find((w) => w.id === protaWeekId) || weeks[0];
   protaWeekId = active?.id || null;
+  protaWeeksBySenin = new Map((weeks || []).map((w) => [w.minggu_mulai, w.id]));
+  protaSelectedSenin = active?.minggu_mulai || protaWeeksBySenin.keys().next().value || null;
   const canEdit = userRole === "admin";
   return `
     <div class="top">
@@ -3057,8 +3080,20 @@ async function viewProta() {
         ${canEdit ? `<button class="bs" id="prota-copy">Salin ke tahun ajaran berikutnya</button>` : ""}
       </div>
       <div class="prota-toolbar">
-        <label>Pilih minggu Senin-Jumat
-          <select id="prota-week">${(weeks || []).map((w) => `<option value="${w.id}" ${w.id === active?.id ? "selected" : ""}>${labelMingguSeninJumat(w.minggu_mulai)} · ${escapeAttr(w.bulan)} · ${escapeAttr(w.tema)}${w.libur ? " (Libur)" : ""}</option>`).join("")}</select>
+        <label style="flex:2;min-width:240px">Pilih minggu Senin-Jumat (Kalender)
+          <div class="cal-wrap">
+            <button type="button" class="cal-trigger" id="cal-trigger"><span>${active ? `${labelMingguSeninJumat(active.minggu_mulai)} · ${escapeAttr(active.bulan)} · ${escapeAttr(active.tema)}${active.libur ? " (Libur)" : ""}` : "Pilih minggu"}</span><span>📅</span></button>
+            ${
+              calOpen
+                ? ((calMode = "prota"),
+                  renderCalendarPopupHtml(await fetchLiburTahun(calViewYear), null, {
+                    selected: active?.minggu_mulai,
+                    rentang: active ? getRentangMinggu(active.minggu_mulai) : null,
+                    validWeeks: protaWeeksBySenin,
+                  }))
+                : ""
+            }
+          </div>
         </label>
       </div>
       ${
@@ -3412,7 +3447,7 @@ async function render() {
     if (userRole === "ortu") html = await viewBerandaOrtu();
     else if (userRole === "admin") html = viewBerandaAdmin();
     else html = await viewBerandaGuru();
-  } else if (currentTab === "absensi") html = viewAbsensi();
+  } else if (currentTab === "absensi") html = await viewAbsensi();
   else if (currentTab === "siswa") html = viewSiswa();
   else if (currentTab === "penilaian") html = await viewPenilaian();
   else if (currentTab === "laporan" || currentTab === "perkembangan")
@@ -3437,10 +3472,7 @@ async function render() {
     app.querySelector("#prota-year")?.addEventListener("change", (e) => {
       protaYearName = e.target.value;
       protaWeekId = null;
-      render();
-    });
-    app.querySelector("#prota-week")?.addEventListener("change", (e) => {
-      protaWeekId = e.target.value;
+      calOpen = false;
       render();
     });
     app.querySelector("#prota-copy")?.addEventListener("click", async (e) => {
@@ -3642,11 +3674,6 @@ async function render() {
   app
     .querySelector("#btn-do-backup")
     ?.addEventListener("click", jalankanBackup);
-
-  app.querySelector("#absen-tanggal")?.addEventListener("change", (e) => {
-    tanggalAbsen = e.target.value || toISO(new Date());
-    render();
-  });
 
   app
     .querySelector("#btn-simpan-absensi")
@@ -4113,6 +4140,17 @@ async function render() {
   if (calTrigger)
     calTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!calOpen) {
+        let fokus = selectedTanggal;
+        if (currentTab === "absensi") fokus = tanggalAbsen;
+        else if (currentTab === "prota")
+          fokus = protaSelectedSenin || protaWeeksBySenin.keys().next().value || selectedTanggal;
+        else if (protaRentang && (fokus < protaRentang.mulai || fokus > protaRentang.selesai))
+          fokus = protaRentang.mulai;
+        const d = new Date(fokus + "T00:00:00");
+        calViewYear = d.getFullYear();
+        calViewMonth = d.getMonth();
+      }
       calOpen = !calOpen;
       render();
     });
@@ -4146,28 +4184,34 @@ async function render() {
         render();
       }
     });
-    calPopup.querySelector("#cal-today")?.addEventListener("click", () => {
-      const now = new Date();
-      let pilih = toISO(now);
-      if (protaRentang && (pilih < protaRentang.mulai || pilih > protaRentang.selesai)) {
-        pilih = protaRentang.mulai;
+    const pilihKalender = (pilih) => {
+      if (calMode === "absensi") {
+        tanggalAbsen = pilih;
+      } else if (calMode === "prota") {
+        const senin = keSenin(pilih);
+        protaWeekId = protaWeeksBySenin.get(senin) || protaWeekId;
+      } else {
+        selectedTanggal = pilih;
       }
-      selectedTanggal = pilih;
       const d = new Date(pilih + "T00:00:00");
       calViewYear = d.getFullYear();
       calViewMonth = d.getMonth();
       calOpen = false;
       render();
+    };
+    calPopup.querySelector("#cal-today")?.addEventListener("click", () => {
+      const now = new Date();
+      let pilih = toISO(now);
+      if (calMode === "penilaian" && protaRentang && (pilih < protaRentang.mulai || pilih > protaRentang.selesai)) {
+        pilih = protaRentang.mulai;
+      }
+      if (calMode === "prota" && !protaWeeksBySenin.has(keSenin(pilih))) {
+        pilih = protaWeeksBySenin.keys().next().value || pilih;
+      }
+      pilihKalender(pilih);
     });
     calPopup.querySelectorAll("[data-pick-date]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        selectedTanggal = btn.dataset.pickDate;
-        const d = new Date(selectedTanggal + "T00:00:00");
-        calViewYear = d.getFullYear();
-        calViewMonth = d.getMonth();
-        calOpen = false;
-        render();
-      }),
+      btn.addEventListener("click", () => pilihKalender(btn.dataset.pickDate)),
     );
   }
 

@@ -568,6 +568,17 @@ th {
     font-size: 20px;
     margin-top: 2px;
   }
+
+  .prota-toolbar .cal-wrap,
+  .top .cal-wrap {
+    width: 100%;
+  }
+
+  .prota-toolbar .cal-trigger span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* TOMBOL & FILTER */
@@ -684,9 +695,14 @@ th {
   padding: 10px 14px;
   border: 2px solid var(--ln);
   border-radius: 12px;
-  background: #fff;
+  background: #fffbeb;
   font-weight: 700;
   cursor: pointer;
+  text-align: left;
+}
+
+.cal-trigger:hover {
+  background: #fff3c4;
 }
 
 .cal-popup {
