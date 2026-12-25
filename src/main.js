@@ -1266,7 +1266,7 @@ function viewAbsensi() {
       </div>
     </div>
 
-    <div class="g3" style="grid-template-columns:repeat(4,minmax(140px,1fr))">
+    <div class="g3 g4-absen">
       <div class="cd"><div class="mu">Hadir</div><div class="st">${rekapCounts.Hadir}</div></div>
       <div class="cd"><div class="mu">Sakit</div><div class="st">${rekapCounts.Sakit}</div></div>
       <div class="cd"><div class="mu">Izin</div><div class="st">${rekapCounts.Izin}</div></div>

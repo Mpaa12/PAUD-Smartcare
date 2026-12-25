@@ -432,6 +432,10 @@ label {
   margin-bottom: 0;
 }
 
+.g4-absen {
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+}
+
 .st {
   font-size: 30px;
   font-weight: 900;
@@ -542,6 +546,27 @@ th {
     flex: 1 1 150px;
     width: auto;
     min-width: 120px;
+  }
+
+  .g4-absen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .g4-absen .cd {
+    padding: 8px 4px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .g4-absen .mu {
+    font-size: 11px;
+  }
+
+  .g4-absen .st {
+    font-size: 20px;
+    margin-top: 2px;
   }
 }
 
