@@ -464,6 +464,87 @@ th {
   background: #fffbeb;
 }
 
+/* Tabel absensi: status & keterangan tidak terpotong */
+.absen-table [data-absen-status] {
+  min-width: 104px;
+  width: auto;
+  white-space: nowrap;
+}
+
+.absen-table [data-absen-ket] {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .absen-table {
+    min-width: 0;
+  }
+
+  .absen-table thead {
+    display: none;
+  }
+
+  .absen-table,
+  .absen-table tbody,
+  .absen-table tr,
+  .absen-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .absen-table tr {
+    border: 1.5px solid var(--ln);
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .absen-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 0;
+    padding: 5px 0;
+  }
+
+  .absen-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    color: #6b3b12;
+  }
+
+  .absen-table td[data-label="No"],
+  .absen-table td[data-label="Nama Anak"] {
+    display: inline-block;
+    width: auto;
+  }
+
+  .absen-table td[data-label="No"] {
+    padding: 0 8px 4px 0;
+  }
+
+  .absen-table td[data-label="Nama Anak"] {
+    padding-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .absen-table td[data-label="No"]::before,
+  .absen-table td[data-label="Nama Anak"]::before {
+    content: none;
+  }
+
+  .absen-table [data-absen-status],
+  .absen-table [data-absen-ket] {
+    flex: 1 1 150px;
+    width: auto;
+    min-width: 120px;
+  }
+}
+
 /* TOMBOL & FILTER */
 .tp {
   display: flex;

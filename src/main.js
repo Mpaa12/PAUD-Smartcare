@@ -1275,7 +1275,7 @@ function viewAbsensi() {
 
     ${userRole === "guru" && !sourceAnak.length ? `<p class="nt">Akun guru ini belum dihubungkan ke kelas. Hubungi admin.</p>` : ""}
     <div class="cd sc">
-      <table>
+      <table class="absen-table">
         <thead><tr><th>No</th><th>Nama Anak</th><th>Kelompok</th><th>Status</th><th>Keterangan</th></tr></thead>
         <tbody>
           ${baseAnak
@@ -1287,10 +1287,10 @@ function viewAbsensi() {
                 userRole === "guru" && kelasDiampuIds.includes(a.kelompok_id);
               return `
               <tr data-absen-row="${a.id}">
-                <td>${i + 1}</td>
-                <td><b>${a.nama_lengkap}</b></td>
-                <td><span class="ch mint">${a.kelompok?.nama || "-"}</span></td>
-                <td>
+                <td data-label="No">${i + 1}</td>
+                <td data-label="Nama Anak"><b>${a.nama_lengkap}</b></td>
+                <td data-label="Kelompok"><span class="ch mint">${a.kelompok?.nama || "-"}</span></td>
+                <td data-label="Status">
                   ${
                     bolehRow
                       ? `
@@ -1303,11 +1303,11 @@ function viewAbsensi() {
                         : `<span class="ch peach">Belum dicatat</span>`
                   }
                 </td>
-                <td>
+                <td data-label="Keterangan">
                   ${
                     bolehRow
                       ? `
-                    <input type="text" data-absen-ket="${a.id}" value="${escapeAttr(ketVal)}" placeholder="Opsional" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--ln);width:100%" />
+                    <input type="text" data-absen-ket="${a.id}" value="${escapeAttr(ketVal)}" placeholder="Opsional" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--ln)" />
                   `
                       : ketVal || "-"
                   }
