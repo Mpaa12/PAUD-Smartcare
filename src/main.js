@@ -1064,11 +1064,11 @@ async function viewBerandaOrtu() {
     <div class="cd">
       <h2 style="margin-top:0;font-size:18px">Rekap Kehadiran ${anak?.nama_lengkap || ""}</h2>
       <div class="mu" style="margin-bottom:12px">Ringkasan otomatis dari catatan guru (hanya tampil, tidak dapat diubah).</div>
-      <div class="g3" style="grid-template-columns:repeat(4,minmax(120px,1fr))">
-        <div class="cd" style="box-shadow:none;padding:14px"><div class="mu">Hadir</div><div class="st">${rekapOrtu.Hadir}</div></div>
-        <div class="cd" style="box-shadow:none;padding:14px"><div class="mu">Sakit</div><div class="st">${rekapOrtu.Sakit}</div></div>
-        <div class="cd" style="box-shadow:none;padding:14px"><div class="mu">Izin</div><div class="st">${rekapOrtu.Izin}</div></div>
-        <div class="cd" style="box-shadow:none;padding:14px"><div class="mu">Alfa</div><div class="st">${rekapOrtu.Alfa}</div></div>
+      <div class="g3 g4-absen">
+        <div class="cd" style="box-shadow:none"><div class="mu">Hadir</div><div class="st">${rekapOrtu.Hadir}</div></div>
+        <div class="cd" style="box-shadow:none"><div class="mu">Sakit</div><div class="st">${rekapOrtu.Sakit}</div></div>
+        <div class="cd" style="box-shadow:none"><div class="mu">Izin</div><div class="st">${rekapOrtu.Izin}</div></div>
+        <div class="cd" style="box-shadow:none"><div class="mu">Alfa</div><div class="st">${rekapOrtu.Alfa}</div></div>
       </div>
     </div>
 

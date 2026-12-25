@@ -432,8 +432,8 @@ label {
   margin-bottom: 0;
 }
 
-.g4-absen {
-  grid-template-columns: repeat(4, minmax(140px, 1fr));
+.g3.g4-absen {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .st {
@@ -548,13 +548,14 @@ th {
     min-width: 120px;
   }
 
-  .g4-absen {
+  .g3.g4-absen {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
     margin-bottom: 12px;
   }
 
-  .g4-absen .cd {
+  .g3.g4-absen .cd {
+    min-width: 0;
     padding: 8px 4px;
     border-radius: 12px;
     text-align: center;
