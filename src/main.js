@@ -140,6 +140,16 @@ async function fetchLiburTahun(year) {
   return map;
 }
 
+// --- FUNGSI: infoLiburTanggal ---
+function infoLiburTanggal(iso, liburMap = {}) {
+  if (!iso) return null;
+  if (liburMap[iso]) return `Libur Nasional: ${liburMap[iso]}`;
+  const hari = new Date(iso + "T00:00:00").getDay();
+  if (hari === 6) return "Libur Akhir Pekan (Sabtu)";
+  if (hari === 0) return "Libur Akhir Pekan (Minggu)";
+  return null;
+}
+
 const ASPEK_DEFAULT = [
   { id: 1, nama: "Nilai Agama dan Budi Pekerti" },
   { id: 2, nama: "Jati Diri" },
@@ -1234,7 +1244,10 @@ async function viewAbsensi() {
   const baseAnak = sourceAnak.filter((a) =>
     selectedKelompok === "semua" ? true : a.kelompok?.nama === selectedKelompok,
   );
+  const liburMapAbsen = await fetchLiburTahun(Number(tanggalAbsen.slice(0, 4)));
+  const liburInfo = infoLiburTanggal(tanggalAbsen, liburMapAbsen);
   const bisaEdit =
+    !liburInfo &&
     userRole === "guru" &&
     baseAnak.some((a) => kelasDiampuIds.includes(a.kelompok_id));
   const absenTanggal = semuaAbsensi.filter((x) => x.tanggal === tanggalAbsen);
@@ -1281,6 +1294,8 @@ async function viewAbsensi() {
       </div>
     </div>
 
+    ${liburInfo ? `<div class="prota-libur">Libur: ${escapeAttr(liburInfo)} — tidak dapat mengisi data absensi pada tanggal ini.</div>` : ""}
+
     <div class="g3 g4-absen">
       <div class="cd"><div class="mu">Hadir</div><div class="st">${rekapCounts.Hadir}</div></div>
       <div class="cd"><div class="mu">Sakit</div><div class="st">${rekapCounts.Sakit}</div></div>
@@ -1299,7 +1314,9 @@ async function viewAbsensi() {
               const statusVal = existing?.status || "Hadir";
               const ketVal = existing?.keterangan || "";
               const bolehRow =
-                userRole === "guru" && kelasDiampuIds.includes(a.kelompok_id);
+                !liburInfo &&
+                userRole === "guru" &&
+                kelasDiampuIds.includes(a.kelompok_id);
               return `
               <tr data-absen-row="${a.id}">
                 <td data-label="No">${i + 1}</td>
@@ -1307,7 +1324,9 @@ async function viewAbsensi() {
                 <td data-label="Kelompok"><span class="ch mint">${a.kelompok?.nama || "-"}</span></td>
                 <td data-label="Status">
                   ${
-                    bolehRow
+                    liburInfo
+                      ? `<span class="ch peach">Libur</span>`
+                      : bolehRow
                       ? `
                     <select data-absen-status="${a.id}" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--ln);font-weight:700">
                       ${STATUS_ABSEN.map((st) => `<option value="${st}" ${st === statusVal ? "selected" : ""}>${st}</option>`).join("")}
@@ -2899,20 +2918,27 @@ function renderCalendarPopupHtml(liburMap, batas = null, opsi = {}) {
       <div class="cal-grid">
         ${cells
           .map((c) => {
+            const infoLibur = infoLiburTanggal(c.iso, liburMap);
             const cls = [
               "cal-day",
               c.other ? "other-month" : "",
               c.date.getDay() === 0 ? "sunday" : "",
-              liburMap[c.iso] ? "holiday" : "",
+              infoLibur ? "holiday" : "",
               c.iso >= rentang.senin && c.iso <= rentang.jumat ? "in-week" : "",
               c.iso === tanggalDipilih ? "selected" : "",
               bisaPilih(c.iso) ? "" : "out-of-range",
             ]
               .filter(Boolean)
               .join(" ");
+            const isi = `${c.date.getDate()}${infoLibur ? `<small class="cal-libur-tag">Libur</small>` : ""}`;
+            const judul = infoLibur
+              ? `${infoLibur} — tidak dapat mengisi data`
+              : bisaPilih(c.iso)
+                ? fmtTanggal(c.iso)
+                : "Di luar rentang yang tersedia";
             return bisaPilih(c.iso)
-              ? `<button type="button" class="${cls}" data-pick-date="${c.iso}" title="${liburMap[c.iso] || fmtTanggal(c.iso)}">${c.date.getDate()}</button>`
-              : `<span class="${cls}" title="Di luar tahun ajaran PROTA">${c.date.getDate()}</span>`;
+              ? `<button type="button" class="${cls}" data-pick-date="${c.iso}" title="${escapeAttr(judul)}">${isi}</button>`
+              : `<span class="${cls}" title="${escapeAttr(judul)}">${isi}</span>`;
           })
           .join("")}
       </div>
@@ -2945,15 +2971,17 @@ async function viewPenilaian() {
     calViewMonth = Number(batas.mulai.slice(5, 7)) - 1;
   }
   const rentang = getRentangMinggu(selectedTanggal);
-  const [riwayat, liburMap, plan] = await Promise.all([
+  const [riwayat, liburMap, liburMapTanggal, plan] = await Promise.all([
     anak ? loadPenilaian(anak.id) : Promise.resolve([]),
     fetchLiburTahun(calViewYear),
+    fetchLiburTahun(Number(selectedTanggal.slice(0, 4))),
     loadProtaMingguan(rentang.senin).catch((err) => {
       console.error("Gagal memuat PROTA mingguan", err);
       return null;
     }),
   ]);
-  const bisaIsi = bisaNilai && plan && !plan.libur;
+  const infoLiburDipilih = infoLiburTanggal(selectedTanggal, liburMapTanggal);
+  const bisaIsi = bisaNilai && plan && !plan.libur && !infoLiburDipilih;
 
   return `
     <div class="top">
@@ -2982,6 +3010,7 @@ async function viewPenilaian() {
       }
       <div class="prota-tema">Tema: ${escapeAttr(plan?.tema || "Belum diatur")} · Subtema: ${escapeAttr(plan?.subtema || "Belum diatur")}</div>
       ${plan?.libur ? `<div class="prota-libur">Minggu ini ditandai libur dan tidak dapat dinilai.</div>` : ""}
+      ${infoLiburDipilih ? `<div class="prota-libur">Libur: ${escapeAttr(infoLiburDipilih)} — tidak dapat mengisi penilaian pada tanggal ini. Pilih tanggal kerja lain dalam minggu ini.</div>` : ""}
       ${!daftarAnak.length ? `<p class="nt" style="margin-top:14px">Belum ada data anak yang dapat ditampilkan untuk akun ini.</p>` : ""}
       ${
         bisaIsi
@@ -3005,7 +3034,7 @@ async function viewPenilaian() {
         </div>
       `
           : bisaNilai
-          ? `<p class="nt" style="margin-top:14px">${plan?.libur ? "Minggu ini ditandai libur pada PROTA dan tidak dapat dinilai." : "Jadwal PROTA untuk minggu ini belum tersedia."}</p>`
+          ? `<p class="nt" style="margin-top:14px">${infoLiburDipilih ? `Tanggal ini libur (${escapeAttr(infoLiburDipilih)}); pilih tanggal kerja lain dalam minggu ini.` : plan?.libur ? "Minggu ini ditandai libur pada PROTA dan tidak dapat dinilai." : "Jadwal PROTA untuk minggu ini belum tersedia."}</p>`
           : `<p class="nt" style="margin-top:14px">Anda hanya bisa <b>melihat</b> riwayat perkembangan untuk siswa di luar kelas ampu Anda.</p>`
       }
     </div>
@@ -3679,6 +3708,14 @@ async function render() {
     .querySelector("#btn-simpan-absensi")
     ?.addEventListener("click", async () => {
       if (userRole !== "guru") return;
+      const infoLibur = infoLiburTanggal(
+        tanggalAbsen,
+        await fetchLiburTahun(Number(tanggalAbsen.slice(0, 4))),
+      );
+      if (infoLibur) {
+        toast(`${infoLibur} — tidak dapat menyimpan absensi.`);
+        return;
+      }
       const btn = app.querySelector("#btn-simpan-absensi");
       const rows = Array.from(app.querySelectorAll("[data-absen-row]"));
       const payload = rows
@@ -4229,6 +4266,15 @@ async function render() {
   const btnSimpan = app.querySelector("#btn-simpan-nilai");
   if (btnSimpan) {
     btnSimpan.addEventListener("click", async () => {
+      const infoLibur = infoLiburTanggal(
+        selectedTanggal,
+        await fetchLiburTahun(Number(selectedTanggal.slice(0, 4))),
+      );
+      if (infoLibur) {
+        toast(`${infoLibur} — tidak dapat menyimpan penilaian.`);
+        render();
+        return;
+      }
       const mingguMulai = keSenin(selectedTanggal);
       const catatanGuru = app.querySelector("#catatan-guru").value.trim();
       const anakDipilih = getAnakByIdUntukUser(selectedAnakId);
