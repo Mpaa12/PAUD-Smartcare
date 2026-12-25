@@ -639,7 +639,12 @@ function renderLogin(pesanError = "") {
 
         <form id="form-login" style="width:100%;display:flex;flex-direction:column;gap:12px;text-align:left">
           <label>Email <input type="email" id="login-email" required placeholder="nama@paud.com" style="border-color:#f5d061" /></label>
-          <label>Password <input type="password" id="login-pass" required placeholder="Masukkan password" style="border-color:#f5d061" /></label>
+          <label>Password
+            <div class="pass-wrap">
+              <input type="password" id="login-pass" required placeholder="Masukkan password" style="border-color:#f5d061" />
+              <button type="button" class="pass-toggle" id="btn-lihat-pass" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password">👁</button>
+            </div>
+          </label>
           <button
             type="submit" id="btn-login"
             style="
@@ -664,6 +669,17 @@ function renderLogin(pesanError = "") {
   if (pesanError) {
     app.querySelector("#login-err").textContent = pesanError;
   }
+
+  app.querySelector("#btn-lihat-pass")?.addEventListener("click", () => {
+    const input = app.querySelector("#login-pass");
+    const btn = app.querySelector("#btn-lihat-pass");
+    const tampil = input.type === "password";
+    input.type = tampil ? "text" : "password";
+    btn.textContent = tampil ? "🙈" : "👁";
+    btn.setAttribute("aria-label", tampil ? "Sembunyikan password" : "Tampilkan password");
+    btn.setAttribute("aria-pressed", String(tampil));
+    btn.title = tampil ? "Sembunyikan password" : "Tampilkan password";
+  });
 
   app.querySelector("#form-login").addEventListener("submit", async (e) => {
     e.preventDefault();

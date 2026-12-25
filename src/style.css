@@ -1073,6 +1073,34 @@ th {
   box-sizing: border-box;
 }
 
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap input {
+  padding-right: 44px;
+}
+
+.pass-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.pass-toggle:hover {
+  background: rgba(245, 208, 97, 0.25);
+}
+
 .login-boy,
 .login-girl {
   bottom: 0;
